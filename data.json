@@ -1,0 +1,33 @@
+{
+  "admin": {
+    "name": "Admin Name",
+    "phone": "(555) 555-5555"
+  },
+  "announcements": [
+    {
+      "id": "ann-1",
+      "text": "Christmas Eve volunteers should arrive 30 minutes before Mass.",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "ann-2",
+      "text": "New ushers are welcome. Training sessions are held throughout the year.",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "ann-3",
+      "text": "Please check the ministry schedule regularly for updates.",
+      "date": "2026-12-12"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-1",
+      "title": "Usher Training",
+      "date": "2026-12-20",
+      "time": "19:00",
+      "location": "Parish Hall",
+      "description": ""
+    }
+  ]
+}
