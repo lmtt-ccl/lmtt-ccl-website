@@ -1,4 +1,4 @@
-# Holy Family Church — Usher Ministry Website
+# Ban Liên Minh Thánh Tâm — Giáo Xứ Chúa Chiên Lành Website
 
 A simple, public website hosted on GitHub Pages. No server or database —
 the main page fetches `data.json` on the fly.
@@ -21,7 +21,7 @@ the main page fetches `data.json` on the fly.
 
 ## Admin page (`admin.html`)
 
-Open `admin.html` (linked as “Admin” in the footer of the main page) to:
+Open `admin.html` (linked as “Quản trị” in the footer of the main page) to:
 
 - edit the public administrator name and phone number,
 - add/edit/delete announcements (text + date),
@@ -46,7 +46,7 @@ this repo only, with Contents “Read and write” and nothing else.
 
 1. On github.com (logged in as the repo owner / a member who can edit it),
    open <https://github.com/settings/personal-access-tokens> →
-   **Generate new token** (name it e.g. “Usher admin page”, pick an expiration).
+   **Generate new token** (name it e.g. “LMTT admin page”, pick an expiration).
 2. **Repository access:** “Only select repositories” → this repo.
 3. **Permissions → Repository permissions:** `Contents: Read and write`.
    Leave everything else off. Generate the token and copy it.
@@ -92,13 +92,13 @@ locally with a tiny web server instead, e.g. `python3 -m http.server`.
 
 ```json
 {
-  "admin": { "name": "Admin Name", "phone": "(555) 555-5555" },
+  "admin": { "name": "Thư ký", "phone": "(858) 649-9114" },
   "announcements": [
     { "id": "ann-1", "text": "…", "date": "2026-12-12" }
   ],
   "events": [
-    { "id": "evt-1", "title": "Usher Training", "date": "2026-12-20",
-      "time": "19:00", "location": "Parish Hall", "description": "" }
+    { "id": "evt-1", "title": "Tập huấn Ban Liên Minh Thánh Tâm", "date": "2026-12-20",
+      "time": "19:00", "location": "Hội trường giáo xứ", "description": "" }
   ]
 }
 ```

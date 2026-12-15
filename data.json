@@ -1,22 +1,32 @@
 {
   "admin": {
-    "name": "Admin Name",
-    "phone": "(555) 555-5555"
+    "name": "Thư ký",
+    "phone": "(858) 649-9114"
   },
   "announcements": [
     {
-      "id": "ann-1797310996819-t8l9v",
-      "text": "Green announcement",
-      "date": "2026-12-14"
+      "id": "ann-1",
+      "text": "Tình nguyện viên Lễ Vọng Giáng Sinh vui lòng đến trước Thánh Lễ 30 phút.",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "ann-2",
+      "text": "Ban Liên Minh Thánh Tâm chào đón thành viên mới. Các buổi tập huấn được tổ chức quanh năm.",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "ann-3",
+      "text": "Vui lòng thường xuyên kiểm tra lịch phục vụ để cập nhật thông tin.",
+      "date": "2026-12-12"
     }
   ],
   "events": [
     {
-      "id": "evt-1797311039619-xzlhf",
-      "title": "Green event",
-      "date": "2026-12-15",
-      "time": "21:03",
-      "location": "Green hall",
+      "id": "evt-1",
+      "title": "Tập huấn Ban Liên Minh Thánh Tâm",
+      "date": "2026-12-20",
+      "time": "19:00",
+      "location": "Hội trường giáo xứ",
       "description": ""
     }
   ]

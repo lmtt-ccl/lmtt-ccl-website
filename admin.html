@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quản trị — Ban Tiếp Tân</title>
+<title>Quản trị — Ban Liên Minh Thánh Tâm</title>
 <style>
 :root {
     --primary: #1f4e79;
@@ -63,7 +63,7 @@ input[type="checkbox"] { width: auto; vertical-align: middle; }
 
 <header>
     <h1>🔧 Quản trị</h1>
-    <p>Thông báo &amp; sự kiện của Ban Tiếp Tân</p>
+    <p>Thông báo &amp; sự kiện của Ban Liên Minh Thánh Tâm</p>
     <p><a href="index.html">← Xem trang chính</a></p>
 </header>
 
@@ -82,15 +82,15 @@ input[type="checkbox"] { width: auto; vertical-align: middle; }
 
     <!-- Administrator contact (shown publicly) -->
     <section class="card">
-        <h2>✉️ Thông tin liên hệ quản trị viên (hiển thị công khai)</h2>
+        <h2>✉️ Thông tin liên hệ ban trị sự (hiển thị công khai)</h2>
         <div class="row">
             <div>
                 <label for="adminNameInput">Họ tên</label>
-                <input type="text" id="adminNameInput" placeholder="Tên quản trị viên">
+                <input type="text" id="adminNameInput" placeholder="Thư ký">
             </div>
             <div>
                 <label for="adminPhoneInput">Điện thoại</label>
-                <input type="text" id="adminPhoneInput" placeholder="(555) 555-5555">
+                <input type="text" id="adminPhoneInput" placeholder="(858) 649-9114">
             </div>
         </div>
         <p class="meta" style="color:var(--muted);font-size:.9rem;margin-top:8px;">
@@ -127,7 +127,7 @@ input[type="checkbox"] { width: auto; vertical-align: middle; }
         <form id="eventForm">
             <input type="hidden" id="eventId">
             <label for="eventTitle">Tên sự kiện *</label>
-            <input type="text" id="eventTitle" required placeholder="Ví dụ: Tập huấn Ban Tiếp Tân">
+            <input type="text" id="eventTitle" required placeholder="Ví dụ: Tập huấn Ban Liên Minh Thánh Tâm">
             <div class="row">
                 <div>
                     <label for="eventDate">Ngày *</label>
@@ -178,7 +178,7 @@ input[type="checkbox"] { width: auto; vertical-align: middle; }
         </p>
         <ol>
             <li>Mở <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com/settings/personal-access-tokens</a> trong khi đã đăng nhập GitHub với tư cách chủ kho lưu trữ (hoặc thành viên có quyền chỉnh sửa kho).</li>
-            <li>Bấm <strong>Generate new token</strong>, đặt tên ví dụ “Trang quản trị Ban Tiếp Tân”, và chọn ngày hết hạn.</li>
+            <li>Bấm <strong>Generate new token</strong>, đặt tên ví dụ “Trang quản trị Ban Liên Minh Thánh Tâm”, và chọn ngày hết hạn.</li>
             <li>Tại <strong>Repository access</strong>, chọn <strong>Only select repositories</strong> → kho lưu trữ này (<code>lmtt-ccl-website</code>).</li>
             <li>Tại <strong>Permissions → Repository permissions</strong>, đặt <strong>Contents: Read and write</strong>. Để tất cả các quyền khác ở mức tắt.</li>
             <li>Tạo token, sao chép (có dạng <code>github_pat_…</code>), dán vào ô bên dưới, bấm <strong>Lưu token</strong>, rồi <strong>Kiểm tra kết nối</strong>.</li>
@@ -252,14 +252,14 @@ var PUBLISH_TIMEOUT_MS = 180000;                 // wait up to 3 min for GitHub 
 var PUBLISH_POLL_MS = 10000;                     // check the live site every 10s while waiting
 
 var SEED_DATA = {
-    admin: { name: 'Tên quản trị viên', phone: '(555) 555-5555' },
+    admin: { name: 'Thư ký', phone: '(858) 649-9114' },
     announcements: [
         { id: 'ann-1', text: 'Tình nguyện viên Lễ Vọng Giáng Sinh vui lòng đến trước Thánh Lễ 30 phút.', date: '2026-12-12' },
-        { id: 'ann-2', text: 'Ban Tiếp Tân chào đón thành viên mới. Các buổi tập huấn được tổ chức quanh năm.', date: '2026-12-12' },
+        { id: 'ann-2', text: 'Ban Liên Minh Thánh Tâm chào đón thành viên mới. Các buổi tập huấn được tổ chức quanh năm.', date: '2026-12-12' },
         { id: 'ann-3', text: 'Vui lòng thường xuyên kiểm tra lịch phục vụ để cập nhật thông tin.', date: '2026-12-12' }
     ],
     events: [
-        { id: 'evt-1', title: 'Tập huấn Ban Tiếp Tân', date: '2026-12-20', time: '19:00', location: 'Hội trường giáo xứ', description: '' }
+        { id: 'evt-1', title: 'Tập huấn Ban Liên Minh Thánh Tâm', date: '2026-12-20', time: '19:00', location: 'Hội trường giáo xứ', description: '' }
     ]
 };
 
