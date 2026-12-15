@@ -227,9 +227,17 @@ footer a {
 //   local draft (admin preview / offline) -> embedded seed below.
 // Open with ?preview=draft to preview the admin page's local draft instead
 // of the published data.json.
+// After the first load the page silently re-checks data.json every minute
+// (and when the tab becomes visible again) and re-renders in place if it
+// changed — so a newly published edit appears within ~a minute of the
+// GitHub Pages refresh, with no manual reload and no jarring page refresh.
 // ---------------------------------------------------------------------------
 var ANNOUNCEMENT_TTL_DAYS = 30;
 var DRAFT_KEY = 'lmtt_site_data_v1';
+var AUTO_REFRESH_MS = 60000;
+var previewDraftMode = new URLSearchParams(location.search).get('preview') === 'draft';
+var currentSignature = null;
+var lastCheckedAt = 0;
 
 var FALLBACK_DATA = {
     admin: { name: 'Admin Name', phone: '(555) 555-5555' },
@@ -327,9 +335,12 @@ function loadLocalDraft() {
     } catch (e) { return null; }
 }
 
+function dataSignature(d) {
+    try { return JSON.stringify(d); } catch (e) { return ''; }
+}
+
 async function loadData() {
-    var previewDraft = new URLSearchParams(location.search).get('preview') === 'draft';
-    if (previewDraft) {
+    if (previewDraftMode) {
         var draft = loadLocalDraft();
         if (draft) return draft;
     }
@@ -342,9 +353,37 @@ async function loadData() {
     }
 }
 
+// Re-check the published file; re-render in place only if it actually changed.
+async function checkForUpdates() {
+    if (previewDraftMode) return; // draft preview stays put
+    try {
+        var res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        var fresh = await res.json();
+        lastCheckedAt = Date.now();
+        var sig = dataSignature(fresh);
+        if (sig !== currentSignature) {
+            currentSignature = sig;
+            render(fresh);
+        }
+    } catch (e) { /* offline / transient error: keep showing what's already on screen */ }
+}
+
 loadData()
-    .then(render)
-    .catch(function () { render(FALLBACK_DATA); });
+    .then(function (d) {
+        currentSignature = dataSignature(d);
+        lastCheckedAt = Date.now();
+        render(d);
+    })
+    .catch(function () {
+        currentSignature = dataSignature(FALLBACK_DATA);
+        render(FALLBACK_DATA);
+    });
+
+setInterval(checkForUpdates, AUTO_REFRESH_MS);
+document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && Date.now() - lastCheckedAt > AUTO_REFRESH_MS) checkForUpdates();
+});
 </script>
 </body>
 </html>

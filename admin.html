@@ -49,6 +49,14 @@ input:focus, textarea:focus { outline: 2px solid var(--primary); border-color: v
 .empty { color: var(--muted); font-style: italic; }
 ol, ul { margin-left: 22px; }
 code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.publish-status { border: 1px solid var(--border); background: #f1f5f9; border-radius: 8px; padding: 12px 14px; margin: 14px 0; font-size: .95rem; white-space: pre-line; }
+.publish-status.ok { background: #dcfce7; border-color: #166534; color: #14532d; }
+.publish-status.warn { background: #fef3c7; border-color: #d97706; color: #92400e; }
+.publish-status.error { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+.publish-status.info { background: #dbeafe; border-color: var(--primary); color: #1e3a5f; }
+.hint { color: var(--muted); font-size: .9rem; margin-top: 8px; }
+input[type="checkbox"] { width: auto; vertical-align: middle; }
 </style>
 </head>
 <body>
@@ -62,12 +70,12 @@ code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
 <div class="container">
 
     <div class="warning">
-        <strong>⚠️ Browser-only until you publish:</strong>
-        Everything here is saved only in <em>this browser</em> (localStorage) — visitors will not see changes yet.
-        When you are happy, click <strong>Download data.json</strong> below and replace the
-        <code>data.json</code> file in the GitHub repo (see “Publishing” steps). The main page then
-        fetches the new file on the fly. No password is needed here because this page cannot change
-        the live site by itself — publishing requires being logged in to GitHub.
+        <strong>✏️ Draft vs. live:</strong>
+        Edits auto-save in <em>this browser</em> first — visitors don’t see them yet.
+        Click <strong>🚀 Save &amp; Publish</strong> below and this page uploads <code>data.json</code>
+        straight to GitHub, then waits until GitHub Pages has refreshed the live site
+        (usually under a minute) and tells you when it’s live. One-time GitHub token setup is
+        described in “Save &amp; Publish” — the <strong>Download data.json</strong> button remains as a manual backup.
     </div>
 
     <p class="status" id="status">Loading…</p>
@@ -146,10 +154,71 @@ code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
 
     <!-- Publish / tools -->
     <section class="card">
-        <h2>🚀 Publishing &amp; Tools</h2>
+        <h2>🚀 Save &amp; Publish</h2>
 
         <p>
-            <button class="btn btn-gold" id="downloadBtn" type="button">⬇️ Download data.json</button>
+            <strong>Normal way (1 click):</strong> make your edits above, then click below.
+            This page uploads <code>data.json</code> directly to GitHub — GitHub Pages then
+            refreshes the live site automatically (usually under a minute), and this page
+            checks every 10 seconds and tells you when the new content is actually live.
+            Already-open copies of the main page also re-check <code>data.json</code> every minute.
+        </p>
+        <p>
+            <button class="btn btn-gold" id="publishBtn" type="button">🚀 Save &amp; Publish to live site</button>
+            <a class="btn btn-outline" href="index.html" target="_blank" rel="noopener">🌐 View live site</a>
+        </p>
+        <p id="publishStatus" class="publish-status" role="status" aria-live="polite">Not published yet. Make your edits, then click “Save &amp; Publish”.</p>
+
+        <h3>One-time setup: let this page talk to GitHub (2 minutes, once)</h3>
+        <p>
+            This site is hosted on GitHub Pages with no server, so this page needs a GitHub
+            token to commit for you. The token is stored <strong>only in this browser</strong> —
+            never in the repo files — and is scoped to this one repo with Contents write access,
+            so it can do nothing else. Only do this on your own device.
+        </p>
+        <ol>
+            <li>Open <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com/settings/personal-access-tokens</a> while logged in to GitHub as the repo owner (or a member who can edit the repo).</li>
+            <li>Click <strong>Generate new token</strong>, name it e.g. “Usher admin page”, and pick an expiration.</li>
+            <li>Under <strong>Repository access</strong>, choose <strong>Only select repositories</strong> → this repo (<code>lmtt-ccl-website</code>).</li>
+            <li>Under <strong>Permissions → Repository permissions</strong>, set <strong>Contents: Read and write</strong>. Leave everything else off.</li>
+            <li>Generate the token, copy it (it looks like <code>github_pat_…</code>), paste it below, click <strong>Save token</strong>, then <strong>Test connection</strong>.</li>
+        </ol>
+
+        <div class="row">
+            <div>
+                <label for="ghOwnerInput">GitHub owner / org</label>
+                <input type="text" id="ghOwnerInput" autocomplete="off" spellcheck="false">
+            </div>
+            <div>
+                <label for="ghRepoInput">Repository</label>
+                <input type="text" id="ghRepoInput" autocomplete="off" spellcheck="false">
+            </div>
+        </div>
+        <label for="ghBranchInput">Branch GitHub Pages deploys from</label>
+        <input type="text" id="ghBranchInput" autocomplete="off" spellcheck="false">
+        <label for="githubToken">GitHub token (fine-grained, Contents read/write, this repo only)</label>
+        <input type="password" id="githubToken" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+        <p>
+            <label style="display:inline;font-weight:normal;">
+                <input type="checkbox" id="rememberToken" checked> Remember this token in this browser
+                (leave unchecked on a shared computer — it then lasts only for this tab session)
+            </label>
+        </p>
+        <p>
+            <button class="btn" id="saveTokenBtn" type="button">💾 Save token</button>
+            <button class="btn btn-outline" id="testTokenBtn" type="button">🔌 Test connection</button>
+            <button class="btn btn-outline btn-danger" id="clearTokenBtn" type="button" style="color:var(--danger);border-color:var(--danger);">🗑️ Forget token on this browser</button>
+        </p>
+        <p class="hint" id="tokenStatus">No token saved yet.</p>
+        <p class="hint">
+            🔒 Security: anyone who can use this browser while a remembered token is saved could
+            publish edits to this repo — that’s all the token can do. If you think it leaked,
+            revoke it at the link above and generate a new one.
+        </p>
+
+        <h3>Backup / manual tools</h3>
+        <p>
+            <button class="btn btn-outline" id="downloadBtn" type="button">⬇️ Download data.json</button>
             <a class="btn btn-outline" href="index.html?preview=draft" target="_blank" rel="noopener">👀 Preview draft on main page</a>
         </p>
         <p>
@@ -160,19 +229,14 @@ code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
             <label for="importFile" style="display:inline;">Import a data.json file:</label>
             <input type="file" id="importFile" accept=".json,application/json" style="width:auto;">
         </p>
-
-        <h3>How to publish to GitHub (free, ~1 minute)</h3>
-        <ol>
-            <li>Make your edits above — they auto-save in this browser.</li>
-            <li>Click <strong>Download data.json</strong>.</li>
-            <li>Open your repo on github.com → click <code>data.json</code> → pencil icon (✏️ Edit) — or delete it and use <strong>Add file → Upload files</strong>.</li>
-            <li>Paste / upload the downloaded file, commit with message “Update announcements/events”, and wait ~1 minute for GitHub Pages to refresh.</li>
-            <li>Back here, click <strong>Reset draft to published data</strong> so this browser syncs with the live file.</li>
-        </ol>
-        <p style="color:var(--muted);font-size:.9rem;margin-top:10px;">
-            Tip: you can also edit <code>data.json</code> directly on GitHub without this page.
+        <p class="hint">
+            No token? The manual fallback still works: click <strong>Download data.json</strong>,
+            upload it to the repo on github.com (pencil ✏️ on <code>data.json</code>, or
+            <strong>Add file → Upload files</strong>), commit, and wait ~1 minute for Pages.
+            You can also edit <code>data.json</code> directly on GitHub without this page.
             Expired items hide themselves on the main page automatically; “Remove expired items”
-            just tidies the file so it does not grow forever.
+            just tidies the file so it does not grow forever. After a manual publish, click
+            <strong>Reset draft to published data</strong> here so this browser syncs with the live file.
         </p>
     </section>
 
@@ -182,6 +246,10 @@ code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
 // Same storage key + aging rules as index.html ------------------------------
 var ANNOUNCEMENT_TTL_DAYS = 30;
 var DRAFT_KEY = 'lmtt_site_data_v1';
+var SETTINGS_KEY = 'lmtt_github_settings_v1';   // owner/repo/branch only (no secret)
+var TOKEN_KEY = 'lmtt_github_token_v1';          // GitHub token, only if the admin opts to remember it
+var PUBLISH_TIMEOUT_MS = 180000;                 // wait up to 3 min for GitHub Pages to go live
+var PUBLISH_POLL_MS = 10000;                     // check the live site every 10s while waiting
 
 var SEED_DATA = {
     admin: { name: 'Admin Name', phone: '(555) 555-5555' },
@@ -197,6 +265,9 @@ var SEED_DATA = {
 
 var data = null;
 var source = '';
+var publishedSnapshot = null; // stableStringify() of the last known published data.json (null = unknown)
+var publishing = false;
+var ghSettings = { owner: 'lmtt-ccl', repo: 'lmtt-ccl-website', branch: 'main' };
 
 function parseDate(s) {
     if (!s) return null;
@@ -249,10 +320,32 @@ function normalize(raw) {
 
 function setStatus(msg) { document.getElementById('status').textContent = msg; }
 
+// Key-order-insensitive stringify, for "has anything changed since publish?" checks.
+function stableStringify(v) {
+    if (v === null || typeof v !== 'object') return JSON.stringify(v);
+    if (Array.isArray(v)) return '[' + v.map(stableStringify).join(',') + ']';
+    return '{' + Object.keys(v).sort().map(function (k) {
+        return JSON.stringify(k) + ':' + stableStringify(v[k]);
+    }).join(',') + '}';
+}
+function currentSnapshot() { return stableStringify(normalize(data)); }
+function isDirty() { return publishedSnapshot === null || currentSnapshot() !== publishedSnapshot; }
+
+function updatePublishButton() {
+    var btn = document.getElementById('publishBtn');
+    if (!btn) return;
+    btn.disabled = publishing || !isDirty();
+    btn.textContent = publishing
+        ? '⏳ Publishing…'
+        : (isDirty() ? '🚀 Save & Publish to live site' : '✓ Already published — no changes');
+}
+
 function saveDraft() {
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) {}
     var now = new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' });
-    setStatus('Source: ' + source + ' · Draft saved in this browser at ' + now + ' — not published yet.');
+    setStatus('Source: ' + source + ' · Draft saved in this browser at ' + now +
+        (isDirty() ? ' — not published yet.' : ' — matches the live site.'));
+    updatePublishButton();
 }
 
 function loadDraft() {
@@ -264,13 +357,19 @@ function loadDraft() {
 
 async function loadData() {
     var draft = loadDraft();
-    if (draft) { source = 'local draft (this browser)'; return draft; }
     try {
         var res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
+        var published = normalize(await res.json());
+        publishedSnapshot = stableStringify(published);
+        if (draft && stableStringify(draft) !== publishedSnapshot) {
+            source = 'local draft (this browser) — unpublished changes';
+            return draft;
+        }
         source = 'published data.json';
-        return normalize(await res.json());
+        return published;
     } catch (e) {
+        if (draft) { source = 'local draft (this browser)'; return draft; }
         source = 'built-in starter data (data.json not reachable — are you opening via file://?)';
         return normalize(JSON.parse(JSON.stringify(SEED_DATA)));
     }
@@ -446,6 +545,250 @@ document.addEventListener('click', function (ev) {
     });
 });
 
+// GitHub publish (one-click upload via the GitHub API) -------------------------
+function setPublishStatus(msg, kind) {
+    var el = document.getElementById('publishStatus');
+    el.textContent = msg;
+    el.className = 'publish-status' + (kind ? ' ' + kind : '');
+}
+function detectRepoDefaults() {
+    var host = location.hostname || '';
+    if (/\.github\.io$/i.test(host)) {
+        var seg = location.pathname.split('/').filter(Boolean);
+        return { owner: host.split('.')[0], repo: seg[0] || 'lmtt-ccl-website', branch: 'main' };
+    }
+    return { owner: 'lmtt-ccl', repo: 'lmtt-ccl-website', branch: 'main' };
+}
+function loadGhSettings() {
+    ghSettings = detectRepoDefaults();
+    try {
+        var raw = localStorage.getItem(SETTINGS_KEY);
+        if (raw) {
+            var s = JSON.parse(raw);
+            if (s.owner) ghSettings.owner = s.owner;
+            if (s.repo) ghSettings.repo = s.repo;
+            if (s.branch) ghSettings.branch = s.branch;
+        }
+    } catch (e) {}
+    document.getElementById('ghOwnerInput').value = ghSettings.owner;
+    document.getElementById('ghRepoInput').value = ghSettings.repo;
+    document.getElementById('ghBranchInput').value = ghSettings.branch;
+}
+function saveGhSettingsFromInputs() {
+    ghSettings.owner = document.getElementById('ghOwnerInput').value.trim();
+    ghSettings.repo = document.getElementById('ghRepoInput').value.trim();
+    ghSettings.branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(ghSettings)); } catch (e) {}
+}
+function getSavedToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || ''; }
+    catch (e) { return ''; }
+}
+function effectiveToken() {
+    var typed = document.getElementById('githubToken').value.trim();
+    return typed || getSavedToken();
+}
+function refreshTokenStatus() {
+    var el = document.getElementById('tokenStatus');
+    el.textContent = getSavedToken()
+        ? '✓ A token is saved in this browser (hidden here). Paste a new one above and click “Save token” to replace it, or “Forget token” to remove it.'
+        : 'No token saved yet — publishing will ask for one until you save it here (one-time setup above).';
+}
+function encodeBase64(str) { // UTF-8-safe, so e.g. Vietnamese text survives the upload
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+}
+function decodeBase64(b64) {
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = Uint8Array.from(bin, function (c) { return c.charCodeAt(0); });
+    return new TextDecoder().decode(bytes);
+}
+function ghContentsUrl() {
+    return 'https://api.github.com/repos/' + encodeURIComponent(ghSettings.owner) + '/' +
+        encodeURIComponent(ghSettings.repo) + '/contents/data.json';
+}
+async function ghRequest(method, body) {
+    var token = effectiveToken();
+    if (!token) { var e0 = new Error('NO_TOKEN'); e0.status = 0; throw e0; }
+    var opts = {
+        method: method,
+        headers: {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': 'Bearer ' + token,
+            'X-GitHub-Api-Version': '2022-11-28'
+        }
+    };
+    if (body) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(body);
+    }
+    var url = ghContentsUrl();
+    if (method === 'GET') url += '?ref=' + encodeURIComponent(ghSettings.branch) + '&t=' + Date.now();
+    var res = await fetch(url, opts);
+    if (!res.ok) {
+        var detail = '';
+        try { detail = (await res.json()).message || ''; } catch (e) {}
+        var err = new Error('GitHub API ' + res.status + (detail ? ': ' + detail : ''));
+        err.status = res.status;
+        throw err;
+    }
+    return res.json();
+}
+function friendlyGhError(e) {
+    if (e && e.message === 'NO_TOKEN') {
+        return 'No GitHub token yet. Do the one-time setup above (steps 1–5): create a fine-grained token with Contents “Read and write” for this repo only, paste it, click “Save token”, then click “Save & Publish” again.';
+    }
+    if (e && e.status === 401) return 'GitHub rejected the token (401) — it may have expired or been copied incompletely. Generate a new token (link above), paste the whole thing, and save it.';
+    if (e && e.status === 403) return 'GitHub refused (403) — this token probably lacks Contents “Read and write” permission for this repo, or the GitHub account cannot edit this repo. Recreate the fine-grained token with Contents: Read and write on this repo only.';
+    if (e && e.status === 404) return 'Not found (404) — check the owner, repository, and branch fields above match this repo (your GitHub account must also be able to see the repo).';
+    return (e && e.message) || String(e);
+}
+async function waitForLive(expectedSnapshot, commitShort) {
+    var start = Date.now();
+    while (Date.now() - start < PUBLISH_TIMEOUT_MS) {
+        try {
+            var res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+            if (res.ok) {
+                var liveData = normalize(await res.json());
+                if (stableStringify(liveData) === expectedSnapshot) return true;
+            }
+        } catch (e) { /* keep waiting */ }
+        var elapsed = Math.round((Date.now() - start) / 1000);
+        setPublishStatus('✓ Uploaded to GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
+            '.\nWaiting for GitHub Pages to refresh… ' + elapsed + 's elapsed (usually under 60s). Checking every 10 seconds — please keep this tab open.',
+            'info');
+        await new Promise(function (r) { setTimeout(r, PUBLISH_POLL_MS); });
+    }
+    return false;
+}
+async function publishData() {
+    if (publishing) return;
+    saveGhSettingsFromInputs();
+    if (!ghSettings.owner || !ghSettings.repo || !ghSettings.branch) {
+        setPublishStatus('Please fill in the GitHub owner, repository, and branch above first.', 'error');
+        return;
+    }
+    if (!effectiveToken()) {
+        setPublishStatus(friendlyGhError({ message: 'NO_TOKEN' }), 'error');
+        document.getElementById('githubToken').focus();
+        return;
+    }
+    publishing = true;
+    updatePublishButton();
+    var expected = normalize(JSON.parse(JSON.stringify(data)));
+    var expectedSnapshot = stableStringify(expected);
+    var content = JSON.stringify(expected, null, 2) + '\n';
+    try {
+        setPublishStatus('1/3 Checking the live data.json on GitHub…', 'info');
+        var sha = null;
+        var alreadyThere = false;
+        try {
+            var existing = await ghRequest('GET');
+            sha = existing.sha;
+            try {
+                var remoteData = normalize(JSON.parse(decodeBase64(existing.content || '')));
+                alreadyThere = stableStringify(remoteData) === expectedSnapshot;
+            } catch (e) { /* undecodable remote content: fall through and overwrite */ }
+        } catch (e) {
+            if (!e || e.status !== 404) throw e;
+            sha = null; // no data.json on this branch yet — the PUT below creates it
+        }
+        if (alreadyThere) {
+            publishedSnapshot = expectedSnapshot;
+            source = 'published data.json';
+            setPublishStatus('✓ No changes to publish — GitHub already has exactly this data.json, so the live site is already up to date.', 'ok');
+            return;
+        }
+        setPublishStatus('2/3 Uploading data.json to GitHub (' + ghSettings.owner + '/' + ghSettings.repo +
+            ', branch ' + ghSettings.branch + ')…', 'info');
+        var body = {
+            message: 'Update announcements/events via Admin (' + new Date().toLocaleString() + ')',
+            content: encodeBase64(content),
+            branch: ghSettings.branch
+        };
+        if (sha) body.sha = sha;
+        var result;
+        try {
+            result = await ghRequest('PUT', body);
+        } catch (e) {
+            if (e && (e.status === 409 || e.status === 422)) { // file moved since we checked: refresh SHA, retry once
+                setPublishStatus('The file changed on GitHub since we checked — retrying once with the fresh version…', 'warn');
+                var fresh = await ghRequest('GET');
+                body.sha = fresh.sha;
+                result = await ghRequest('PUT', body);
+            } else { throw e; }
+        }
+        var commitShort = (result && result.commit && result.commit.sha) ? result.commit.sha.slice(0, 7) : '';
+        publishedSnapshot = expectedSnapshot;
+        source = 'published data.json';
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+            setPublishStatus('✓ Uploaded to GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
+                '.\n3/3 Waiting for GitHub Pages to refresh (usually under a minute)…', 'info');
+            var live = await waitForLive(expectedSnapshot, commitShort);
+            if (live) {
+                setPublishStatus('✓ Live now! GitHub Pages has refreshed — visitors (and already-open pages, within a minute) now see the new announcements/events. Click “View live site” to confirm.', 'ok');
+            } else {
+                setPublishStatus('✓ Uploaded to GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
+                    ', but the live site has not picked it up within 3 minutes yet. GitHub Pages occasionally takes a little longer — check again shortly with a hard refresh (Ctrl/Cmd+Shift+R). Your commit is safe on GitHub either way; nothing more to do here.',
+                    'warn');
+            }
+        } else {
+            setPublishStatus('✓ Uploaded to GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
+                '. GitHub Pages usually refreshes the live site in ~1 minute. (Live checking is skipped when this page is opened via file://.)', 'ok');
+        }
+    } catch (e) {
+        setPublishStatus('Publishing failed: ' + friendlyGhError(e) +
+            '\nYour draft is still saved in this browser. Fix the issue above and try again, or use “Download data.json” below as a manual fallback.', 'error');
+    } finally {
+        publishing = false;
+        saveDraft(); // refreshes the draft status line + Publish button state
+    }
+}
+document.getElementById('publishBtn').addEventListener('click', publishData);
+document.getElementById('saveTokenBtn').addEventListener('click', function () {
+    var t = document.getElementById('githubToken').value.trim();
+    if (!t) { setPublishStatus('Paste your GitHub token into the token box first, then click “Save token”.', 'error'); return; }
+    var remember = document.getElementById('rememberToken').checked;
+    try {
+        localStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem(TOKEN_KEY);
+        if (remember) localStorage.setItem(TOKEN_KEY, t); else sessionStorage.setItem(TOKEN_KEY, t);
+    } catch (e) {
+        setPublishStatus('This browser refused to store the token (storage may be blocked). Try allowing site storage, or use the manual Download fallback.', 'error');
+        return;
+    }
+    document.getElementById('githubToken').value = '';
+    refreshTokenStatus();
+    setPublishStatus('✓ Token saved ' + (remember ? 'in this browser' : 'for this tab session only') +
+        '. Now click “Test connection”, then “Save & Publish”.', 'ok');
+});
+document.getElementById('clearTokenBtn').addEventListener('click', function () {
+    try { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    document.getElementById('githubToken').value = '';
+    refreshTokenStatus();
+    setPublishStatus('Token forgotten on this browser. Publishing will ask for one again.', 'warn');
+});
+document.getElementById('testTokenBtn').addEventListener('click', async function () {
+    saveGhSettingsFromInputs();
+    if (!effectiveToken()) { setPublishStatus('Paste (and ideally save) a GitHub token first — see the one-time setup above.', 'error'); return; }
+    setPublishStatus('Testing connection to GitHub (' + ghSettings.owner + '/' + ghSettings.repo + ', branch ' + ghSettings.branch + ')…', 'info');
+    try {
+        await ghRequest('GET');
+        setPublishStatus('✓ Connected — the token can read data.json in ' + ghSettings.owner + '/' + ghSettings.repo +
+            '. If it also has Contents permission set to “Read and write”, “Save & Publish” will work.', 'ok');
+    } catch (e) {
+        setPublishStatus('Test failed: ' + friendlyGhError(e), 'error');
+    }
+});
+['ghOwnerInput', 'ghRepoInput', 'ghBranchInput'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', saveGhSettingsFromInputs);
+});
+
 // Tools ------------------------------------------------------------------------
 document.getElementById('downloadBtn').addEventListener('click', function () {
     var blob = new Blob([JSON.stringify(normalize(data), null, 2) + '\n'], { type: 'application/json' });
@@ -481,8 +824,9 @@ document.getElementById('importFile').addEventListener('change', function (ev) {
         try {
             data = normalize(JSON.parse(String(reader.result)));
             source = 'imported file';
+            publishedSnapshot = null; // unknown vs. live until the next publish check
             saveDraft(); renderAll(); resetAnnForm(); resetEventForm();
-            alert('Imported successfully. Review, then Download data.json to publish.');
+            alert('Imported successfully. Review, then click Save & Publish (or Download data.json as a manual fallback).');
         } catch (e) {
             alert('Could not import that file — please choose a valid data.json.');
         }
@@ -492,6 +836,9 @@ document.getElementById('importFile').addEventListener('change', function (ev) {
 });
 
 // Init -------------------------------------------------------------------------
+loadGhSettings();
+refreshTokenStatus();
+updatePublishButton();
 loadData().then(function (loaded) {
     data = loaded;
     resetAnnForm();

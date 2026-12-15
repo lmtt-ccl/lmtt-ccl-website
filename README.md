@@ -27,26 +27,51 @@ Open `admin.html` (linked as “Admin” in the footer of the main page) to:
 - edit the public administrator name and phone number,
 - add/edit/delete announcements (text + date),
 - add/edit/delete events (title, date, time, location, description),
-- download / import `data.json`.
+- **Save & Publish** in one click (see below), download / import `data.json` as a manual fallback.
 
-> ⚠️ **Browser-only until published:** the admin page saves its work in the
-> browser's `localStorage` only — by design there is no password or server,
-> so it *cannot* change the live site by itself. Visitors keep seeing the
-> last published `data.json` until you publish (next section). This also
-> means admin edits are private to that browser until then, which is fine
-> since nothing here is sensitive beyond the public admin name/phone.
+> ✏️ **Draft until published:** edits auto-save in the browser’s `localStorage`
+> first — visitors keep seeing the last published `data.json` until you click
+> **Save & Publish**. That button uploads `data.json` straight to GitHub via
+> the GitHub API (one-time token setup below), GitHub Pages then refreshes
+> the live site automatically (usually under a minute), the admin page polls
+> until the new content is actually live and tells you so, and already-open
+> copies of the main page silently re-check `data.json` every minute.
 
-### Publishing changes (about 1 minute)
+### One-time setup for 1-click publishing (about 2 minutes, once)
+
+This site has no server (GitHub Pages only), so the admin page needs a
+GitHub token to commit on your behalf. The token is stored **only in the
+admin’s browser** (`localStorage`, or session-only storage if “remember” is
+unchecked) — never in this repo’s files — and is fine-grained: access to
+this repo only, with Contents “Read and write” and nothing else.
+
+1. On github.com (logged in as the repo owner / a member who can edit it),
+   open <https://github.com/settings/personal-access-tokens> →
+   **Generate new token** (name it e.g. “Usher admin page”, pick an expiration).
+2. **Repository access:** “Only select repositories” → this repo.
+3. **Permissions → Repository permissions:** `Contents: Read and write`.
+   Leave everything else off. Generate the token and copy it.
+4. In `admin.html` → “Save & Publish”, paste the token, click
+   **Save token**, then **Test connection**.
+
+> 🔒 Anyone who can use that browser while a remembered token is saved
+> could publish edits to this repo — that is all the token can do. Only set
+> this up on your own device; revoke the token at the link above if it leaks.
+
+### Publishing changes (about 1 minute, 1 click)
 
 1. Edit in `admin.html` (changes auto-save in the browser).
-2. Click **Download data.json**.
-3. On github.com, open this repo → `data.json` → ✏️ edit icon
-   (or delete it and use **Add file → Upload files**).
-4. Replace the contents with the downloaded file and commit
-   (e.g. “Update announcements/events”).
-5. Wait ~1 minute for GitHub Pages to refresh, then hard-refresh the site.
-6. Back in `admin.html`, click **Reset draft to published data** so the
-   browser’s draft syncs with the live file.
+2. Click **🚀 Save & Publish to live site**.
+   The page uploads `data.json` to GitHub, then checks the live site every
+   10 seconds and reports “Live now!” once GitHub Pages has refreshed
+   (usually under a minute; it waits up to 3 minutes before warning).
+3. Done — the public page fetches `data.json` fresh on load and re-checks
+   it every minute while open, so visitors pick the edit up automatically.
+
+**Manual fallback (no token):** click **Download data.json**, upload it to
+the repo on github.com (✏️ edit on `data.json`, or **Add file → Upload
+files**), commit, wait ~1 minute for Pages, then click **Reset draft to
+published data** in `admin.html` so the browser draft syncs with the live file.
 
 You can also edit `data.json` directly on GitHub without the admin page.
 
