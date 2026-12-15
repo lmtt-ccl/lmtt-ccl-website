@@ -5,41 +5,18 @@
   },
   "announcements": [
     {
-      "id": "ann-1",
-      "text": "Christmas Eve volunteers should arrive 30 minutes before Mass.",
-      "date": "2026-12-12"
-    },
-    {
-      "id": "ann-2",
-      "text": "New ushers are welcome. Training sessions are held throughout the year.",
-      "date": "2026-12-12"
-    },
-    {
-      "id": "ann-3",
-      "text": "Please check the ministry schedule regularly for updates.",
-      "date": "2026-12-12"
-    },
-    {
-      "id": "ann-1797310588086-ybonp",
-      "text": "yellow2 announcement",
-      "date": "2026-12-15"
+      "id": "ann-1797310996819-t8l9v",
+      "text": "Green announcement",
+      "date": "2026-12-14"
     }
   ],
   "events": [
     {
-      "id": "evt-1",
-      "title": "Usher Training",
-      "date": "2026-12-20",
-      "time": "19:00",
-      "location": "Parish Hall",
-      "description": ""
-    },
-    {
-      "id": "evt-1797310624996-u14ml",
-      "title": "yellow3 event",
+      "id": "evt-1797311039619-xzlhf",
+      "title": "Green event",
       "date": "2026-12-15",
-      "time": "19:00",
-      "location": "yellow 3 hall",
+      "time": "21:03",
+      "location": "Green hall",
       "description": ""
     }
   ]
