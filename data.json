@@ -3,12 +3,6 @@
     "name": "Thư ký",
     "phone": "(858) 649-9114"
   },
-  "announcements": [
-    {
-      "id": "ann-3",
-      "text": "Vui lòng thường xuyên kiểm tra lịch phục vụ để cập nhật thông tin.",
-      "date": "2026-12-12"
-    }
-  ],
+  "announcements": [],
   "events": []
 }
