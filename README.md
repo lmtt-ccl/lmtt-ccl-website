@@ -21,7 +21,11 @@ the main page fetches `data.json` on the fly.
 
 ## Admin page (`admin.html`)
 
-Open `admin.html` (linked as “Quản trị” in the footer of the main page) to:
+Open `admin.html` (linked as “Quản trị” in the footer of the main page). It first
+shows a login gate — enter the shared admin username/passcode (set in
+`admin.html`; the session lasts for that browser tab). Note this is a
+client-side check only, since GitHub Pages has no server-side authentication.
+Then you can:
 
 - edit the public administrator name and phone number,
 - add/edit/delete announcements (text + date),

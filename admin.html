@@ -57,9 +57,29 @@ code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
 .publish-status.info { background: #dbeafe; border-color: var(--primary); color: #1e3a5f; }
 .hint { color: var(--muted); font-size: .9rem; margin-top: 8px; }
 input[type="checkbox"] { width: auto; vertical-align: middle; }
+.login-gate { position: fixed; inset: 0; z-index: 9999; background: var(--secondary); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.login-card { background: white; border-radius: 10px; padding: 28px; max-width: 380px; width: 100%; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+.login-card h1 { color: var(--primary); font-size: 1.4rem; margin-bottom: 8px; }
+.login-error { color: var(--danger); font-size: .9rem; margin-top: 10px; min-height: 1.2em; }
+body.locked header, body.locked .container { display: none; }
 </style>
 </head>
 <body>
+
+<div class="login-gate" id="loginGate">
+    <div class="login-card">
+        <h1>🔒 Đăng nhập quản trị</h1>
+        <p style="color:var(--muted);font-size:.9rem;">Vui lòng đăng nhập để vào trang quản trị Ban Liên Minh Thánh Tâm.</p>
+        <form id="loginForm" autocomplete="off">
+            <label for="loginUser">Tên đăng nhập</label>
+            <input type="text" id="loginUser" autocomplete="username" required>
+            <label for="loginPass">Mật khẩu</label>
+            <input type="password" id="loginPass" autocomplete="current-password" required>
+            <button type="submit" class="btn" style="width:100%;margin-top:16px;">Đăng nhập</button>
+            <p class="login-error" id="loginError" role="alert"></p>
+        </form>
+    </div>
+</div>
 
 <header>
     <h1>🔧 Quản trị</h1>
@@ -248,6 +268,12 @@ var ANNOUNCEMENT_TTL_DAYS = 30;
 var DRAFT_KEY = 'lmtt_site_data_v1';
 var SETTINGS_KEY = 'lmtt_github_settings_v1';   // owner/repo/branch only (no secret)
 var TOKEN_KEY = 'lmtt_github_token_v1';          // GitHub token, only if the admin opts to remember it
+var ADMIN_USERNAME = 'ttml';                     // admin login gate (client-side: Pages has no server auth)
+var ADMIN_PASSCODE = '377537';
+var AUTH_KEY = 'lmtt_admin_auth_v1';             // sessionStorage flag: logged in for this tab session
+function isAuthenticated() {
+    try { return sessionStorage.getItem(AUTH_KEY) === '1'; } catch (e) { return false; }
+}
 var PUBLISH_TIMEOUT_MS = 180000;                 // wait up to 3 min for GitHub Pages to go live
 var PUBLISH_POLL_MS = 10000;                     // check the live site every 10s while waiting
 
@@ -835,20 +861,48 @@ document.getElementById('importFile').addEventListener('change', function (ev) {
     ev.target.value = '';
 });
 
-// Init -------------------------------------------------------------------------
-loadGhSettings();
-refreshTokenStatus();
-updatePublishButton();
-loadData().then(function (loaded) {
-    data = loaded;
-    resetAnnForm();
-    resetEventForm();
-    renderAll();
-    saveDraft();
-}).catch(function () {
-    data = normalize(JSON.parse(JSON.stringify(SEED_DATA)));
-    source = 'dữ liệu khởi tạo sẵn';
-    resetAnnForm(); resetEventForm(); renderAll(); saveDraft();
+// Init (only runs after the login gate passes) -------------------------------
+var adminInitialized = false;
+function initAdmin() {
+    if (adminInitialized) return;
+    adminInitialized = true;
+    loadGhSettings();
+    refreshTokenStatus();
+    updatePublishButton();
+    loadData().then(function (loaded) {
+        data = loaded;
+        resetAnnForm();
+        resetEventForm();
+        renderAll();
+        saveDraft();
+    }).catch(function () {
+        data = normalize(JSON.parse(JSON.stringify(SEED_DATA)));
+        source = 'dữ liệu khởi tạo sẵn';
+        resetAnnForm(); resetEventForm(); renderAll(); saveDraft();
+    });
+}
+
+if (isAuthenticated()) {
+    document.getElementById('loginGate').style.display = 'none';
+    initAdmin();
+} else {
+    document.body.classList.add('locked');
+    document.getElementById('loginUser').focus();
+}
+document.getElementById('loginForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var u = document.getElementById('loginUser').value.trim();
+    var p = document.getElementById('loginPass').value;
+    if (u === ADMIN_USERNAME && p === ADMIN_PASSCODE) {
+        try { sessionStorage.setItem(AUTH_KEY, '1'); } catch (e) {}
+        document.body.classList.remove('locked');
+        document.getElementById('loginGate').style.display = 'none';
+        initAdmin();
+    } else {
+        document.getElementById('loginError').textContent = 'Sai tên đăng nhập hoặc mật khẩu. Vui lòng thử lại.';
+        document.getElementById('loginPass').value = '';
+        document.getElementById('loginPass').focus();
+    }
 });
 </script>
 </body>
