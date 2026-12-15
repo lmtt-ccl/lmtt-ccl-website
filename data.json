@@ -3,6 +3,21 @@
     "name": "Thư ký",
     "phone": "(858) 649-9114"
   },
-  "announcements": [],
-  "events": []
+  "announcements": [
+    {
+      "id": "ann-1797321008091-ako1h",
+      "text": "- Thứ bảy và chủ nhật 12/19 -20 anh em LMTT sẽ giúp sửa chữa Camp Oliver của cộng đồng VN.\nThời gian sáng thứ bảy 8g-4g.\nChủ nhật 8g-2g\nXin quý anh sắp xếp thời gian cùng đến phụ giúp một tay, cho công việc sớm được hoàn thiện.\nVì thời tiết trên núi hơi lạnh, xin quý anh nhớ mang theo mũ và áo ấm và găng tay, công việc của chúng ta sẽ tháo gỡ, vậy xin quý anh mang theo búa, xà beng, hoặc những dụng cụ để tháo gỡ…( nếu có)\nMột số các anh sẽ ở lại tối thứ bảy.\nThánh lễ thứ bảy tuần này sẽ thiếu người trực, vậy xin quý anh trong 3 toán phụ giúp một tay.",
+      "date": "2026-12-14"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-1797321134674-fnp2o",
+      "title": "Sửa chữa camp Oliver",
+      "date": "2026-12-19",
+      "time": "08:00",
+      "location": "Cam Oliver",
+      "description": ""
+    }
+  ]
 }
