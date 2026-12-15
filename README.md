@@ -10,6 +10,7 @@ the main page fetches `data.json` on the fly.
 | `index.html` | The public main page. Fetches `data.json` and shows current announcements/events plus the administrator contact. |
 | `data.json` | The published content: administrator name/phone, announcements, events. This is the only file you need to change to update the site. |
 | `admin.html` | Admin page to add/edit/delete announcements and events (see below). |
+| `functions/_middleware.js` | Cloudflare Pages Function: requires HTTP Basic Auth before serving `admin.html`. Inert on GitHub Pages. |
 
 ## How aging works (automatic, on the main page)
 
@@ -21,11 +22,14 @@ the main page fetches `data.json` on the fly.
 
 ## Admin page (`admin.html`)
 
-Open `admin.html` (linked as “Quản trị” in the footer of the main page). It first
-shows a login gate — enter the shared admin username/passcode (set in
-`admin.html`; the session lasts for that browser tab). Note this is a
-client-side check only, since GitHub Pages has no server-side authentication.
-Then you can:
+Open `admin.html` (linked as “Quản trị” in the footer of the main page).
+`admin.html` is protected by HTTP Basic Auth in `functions/_middleware.js`
+(a Cloudflare Pages Function): the browser prompts for the admin
+username/passcode and the function only serves the admin page on a match
+(HTTP 401 otherwise). Credentials default to the shared admin login and can
+be overridden with the `ADMIN_USER` / `ADMIN_PASS` environment variables in
+Cloudflare. **This only takes effect when deployed on Cloudflare Pages** —
+GitHub Pages cannot run functions (see Hosting below). Then you can:
 
 - edit the public administrator name and phone number,
 - add/edit/delete announcements (text + date),
@@ -91,6 +95,17 @@ locally with a tiny web server instead, e.g. `python3 -m http.server`.
    branch `main`, folder `/ (root)`, then Save.
 4. The site goes live at `https://<org-or-user>.github.io/<repo>/`
    after ~1 minute. Every later push to `main` redeploys automatically.
+
+> ⚠️ GitHub Pages cannot run the Basic Auth function. To enable the admin
+> login protection, also deploy this repo on **Cloudflare Pages**:
+> dashboard → Workers & Pages → Create → Pages → Connect to Git → select
+> this repo → framework preset “None”, no build command, output directory
+> `/`. Cloudflare auto-detects `functions/` and redeploys on every push to
+> `main`. Optionally set `ADMIN_USER` / `ADMIN_PASS` under the project's
+> Environment variables to override the default credentials. Verify with
+> `curl -i https://<your-pages-domain>/admin.html` (expect `401`) and
+> `curl -i -u ttml:377537 https://<your-pages-domain>/admin.html`
+> (expect `200`).
 
 ## `data.json` format
 
