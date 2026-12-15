@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Usher Ministry</title>
+<title>Ban Tiếp Tân | Giáo Xứ Thánh Gia</title>
 
 <style>
 :root {
@@ -170,40 +170,40 @@ footer a {
 <body>
 
 <header>
-    <h1>🙏 Holy Family Church</h1>
-    <p>Usher Ministry</p>
-    <p>Serving with Hospitality, Reverence, and Joy</p>
+    <h1>🙏 Giáo Xứ Thánh Gia</h1>
+    <p>Ban Tiếp Tân</p>
+    <p>Phục vụ với lòng hiếu khách, tôn kính và niềm vui</p>
 </header>
 
 <div class="container">
 
     <section class="card">
-        <div class="badge">Welcome</div>
+        <div class="badge">Chào mừng</div>
         <p>
-            Welcome to the Usher Ministry page. Here you will find the latest
-            announcements, ministry updates, and upcoming events.
+            Chào mừng đến với trang Ban Tiếp Tân. Tại đây, quý vị sẽ tìm thấy các
+            thông báo mới nhất, tin tức của ban và những sự kiện sắp tới.
         </p>
     </section>
 
     <section class="card">
-        <h2>📢 Latest Announcements</h2>
+        <h2>📢 Thông báo mới nhất</h2>
         <div id="announcementsList">
-            <p class="empty">Loading announcements…</p>
+            <p class="empty">Đang tải thông báo…</p>
         </div>
     </section>
 
     <section class="card">
-        <h2>📅 Upcoming Events</h2>
+        <h2>📅 Sự kiện sắp tới</h2>
         <div id="eventsList">
-            <p class="empty">Loading events…</p>
+            <p class="empty">Đang tải sự kiện…</p>
         </div>
     </section>
 
     <section class="card contact">
-        <h2 style="border-left:none;padding-left:0;">✉️ Contact</h2>
-        <p>Questions? Please contact the ministry administrator:</p>
+        <h2 style="border-left:none;padding-left:0;">✉️ Liên hệ</h2>
+        <p>Cần hỗ trợ? Xin liên hệ quản trị viên của ban:</p>
         <p>
-            <strong id="adminName">Admin Name</strong><br>
+            <strong id="adminName">Tên quản trị viên</strong><br>
             <a id="adminPhone" href="tel:+15555555555">(555) 555-5555</a>
         </p>
     </section>
@@ -211,11 +211,11 @@ footer a {
 </div>
 
 <footer>
-    <p>Holy Family Church — Usher Ministry</p>
-    <p><a href="admin.html">Admin</a></p>
+    <p>Giáo Xứ Thánh Gia — Ban Tiếp Tân</p>
+    <p><a href="admin.html">Quản trị</a></p>
 </footer>
 
-<noscript><p style="text-align:center;padding:20px;">Please enable JavaScript to see the latest announcements and events.</p></noscript>
+<noscript><p style="text-align:center;padding:20px;">Vui lòng bật JavaScript để xem thông báo và sự kiện mới nhất.</p></noscript>
 
 <script>
 // ---------------------------------------------------------------------------
@@ -240,14 +240,14 @@ var currentSignature = null;
 var lastCheckedAt = 0;
 
 var FALLBACK_DATA = {
-    admin: { name: 'Admin Name', phone: '(555) 555-5555' },
+    admin: { name: 'Tên quản trị viên', phone: '(555) 555-5555' },
     announcements: [
-        { id: 'ann-1', text: 'Christmas Eve volunteers should arrive 30 minutes before Mass.', date: '2026-12-12' },
-        { id: 'ann-2', text: 'New ushers are welcome. Training sessions are held throughout the year.', date: '2026-12-12' },
-        { id: 'ann-3', text: 'Please check the ministry schedule regularly for updates.', date: '2026-12-12' }
+        { id: 'ann-1', text: 'Tình nguyện viên Lễ Vọng Giáng Sinh vui lòng đến trước Thánh Lễ 30 phút.', date: '2026-12-12' },
+        { id: 'ann-2', text: 'Ban Tiếp Tân chào đón thành viên mới. Các buổi tập huấn được tổ chức quanh năm.', date: '2026-12-12' },
+        { id: 'ann-3', text: 'Vui lòng thường xuyên kiểm tra lịch phục vụ để cập nhật thông tin.', date: '2026-12-12' }
     ],
     events: [
-        { id: 'evt-1', title: 'Usher Training', date: '2026-12-20', time: '19:00', location: 'Parish Hall', description: '' }
+        { id: 'evt-1', title: 'Tập huấn Ban Tiếp Tân', date: '2026-12-20', time: '19:00', location: 'Hội trường giáo xứ', description: '' }
     ]
 };
 
@@ -275,14 +275,14 @@ function isEventCurrent(e) {
     return daysBetween(todayMidnight(), d) >= 0; // gone the day after the event
 }
 function formatDate(d) {
-    return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    return d.toLocaleDateString('vi-VN', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
 }
 function formatTime(t) {
     if (!t) return '';
     var p = String(t).split(':').map(Number);
     if (p.length < 2 || p.some(isNaN)) return String(t);
     var d = new Date(2000, 0, 1, p[0], p[1]);
-    return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    return d.toLocaleTimeString('vi-VN', { hour: 'numeric', minute: '2-digit' });
 }
 function escapeHtml(s) {
     return String(s == null ? '' : s)
@@ -305,9 +305,9 @@ function render(data) {
     document.getElementById('announcementsList').innerHTML = announcements.length
         ? announcements.map(function (a) {
               return '<div class="announcement">' + escapeHtml(a.text) +
-                     '<div class="meta">Posted ' + formatDate(parseDate(a.date)) + '</div></div>';
+                     '<div class="meta">Đăng ngày ' + formatDate(parseDate(a.date)) + '</div></div>';
           }).join('')
-        : '<p class="empty">No announcements right now. Please check back soon.</p>';
+        : '<p class="empty">Hiện chưa có thông báo nào. Vui lòng quay lại sau.</p>';
 
     var events = (data.events || [])
         .filter(isEventCurrent)
@@ -315,7 +315,7 @@ function render(data) {
     document.getElementById('eventsList').innerHTML = events.length
         ? events.map(function (e) {
               var d = parseDate(e.date);
-              var month = d.toLocaleDateString(undefined, { month: 'short' }).toUpperCase();
+              var month = d.toLocaleDateString('vi-VN', { month: 'short' }).toUpperCase();
               var when = [formatDate(d), formatTime(e.time)].filter(Boolean).join(' · ');
               var where = escapeHtml(e.location || '');
               var desc = e.description ? '<p>' + escapeHtml(e.description) + '</p>' : '';
@@ -325,7 +325,7 @@ function render(data) {
                   '<p>' + escapeHtml(when) + (where ? ' — ' + where : '') + '</p>' + desc +
                   '</div></div>';
           }).join('')
-        : '<p class="empty">No upcoming events right now. Please check back soon.</p>';
+        : '<p class="empty">Hiện chưa có sự kiện sắp tới nào. Vui lòng quay lại sau.</p>';
 }
 
 function loadLocalDraft() {

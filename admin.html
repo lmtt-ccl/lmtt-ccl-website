@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin — Usher Ministry</title>
+<title>Quản trị — Ban Tiếp Tân</title>
 <style>
 :root {
     --primary: #1f4e79;
@@ -62,181 +62,181 @@ input[type="checkbox"] { width: auto; vertical-align: middle; }
 <body>
 
 <header>
-    <h1>🔧 Admin</h1>
-    <p>Usher Ministry announcements &amp; events</p>
-    <p><a href="index.html">← View public site</a></p>
+    <h1>🔧 Quản trị</h1>
+    <p>Thông báo &amp; sự kiện của Ban Tiếp Tân</p>
+    <p><a href="index.html">← Xem trang chính</a></p>
 </header>
 
 <div class="container">
 
     <div class="warning">
-        <strong>✏️ Draft vs. live:</strong>
-        Edits auto-save in <em>this browser</em> first — visitors don’t see them yet.
-        Click <strong>🚀 Save &amp; Publish</strong> below and this page uploads <code>data.json</code>
-        straight to GitHub, then waits until GitHub Pages has refreshed the live site
-        (usually under a minute) and tells you when it’s live. One-time GitHub token setup is
-        described in “Save &amp; Publish” — the <strong>Download data.json</strong> button remains as a manual backup.
+        <strong>✏️ Bản nháp và trang chính:</strong>
+        Các chỉnh sửa tự động lưu trong <em>trình duyệt này</em> trước — khách truy cập chưa thấy thay đổi.
+        Bấm <strong>🚀 Lưu &amp; Xuất bản</strong> bên dưới để trang này tải <code>data.json</code>
+        thẳng lên GitHub, rồi chờ đến khi GitHub Pages làm mới trang chính
+        (thường dưới một phút) và báo cho bạn khi đã lên trang. Thiết lập token GitHub một lần
+        được mô tả trong mục “Lưu &amp; Xuất bản” — nút <strong>Tải xuống data.json</strong> vẫn là cách sao lưu thủ công.
     </div>
 
-    <p class="status" id="status">Loading…</p>
+    <p class="status" id="status">Đang tải…</p>
 
     <!-- Administrator contact (shown publicly) -->
     <section class="card">
-        <h2>✉️ Administrator Contact (public)</h2>
+        <h2>✉️ Thông tin liên hệ quản trị viên (hiển thị công khai)</h2>
         <div class="row">
             <div>
-                <label for="adminNameInput">Name</label>
-                <input type="text" id="adminNameInput" placeholder="Admin Name">
+                <label for="adminNameInput">Họ tên</label>
+                <input type="text" id="adminNameInput" placeholder="Tên quản trị viên">
             </div>
             <div>
-                <label for="adminPhoneInput">Phone</label>
+                <label for="adminPhoneInput">Điện thoại</label>
                 <input type="text" id="adminPhoneInput" placeholder="(555) 555-5555">
             </div>
         </div>
         <p class="meta" style="color:var(--muted);font-size:.9rem;margin-top:8px;">
-            This name and phone number appear in the Contact section of the main page.
+            Họ tên và số điện thoại này sẽ hiển thị ở mục Liên hệ trên trang chính.
         </p>
     </section>
 
     <!-- Announcements -->
     <section class="card">
-        <h2>📢 Announcements</h2>
-        <p style="color:var(--muted);font-size:.9rem;">Announcements automatically disappear <strong>30 days (1 month)</strong> after their date.</p>
+        <h2>📢 Thông báo</h2>
+        <p style="color:var(--muted);font-size:.9rem;">Thông báo tự động biến mất <strong>sau 30 ngày (1 tháng)</strong> kể từ ngày đăng.</p>
 
         <form id="annForm">
             <input type="hidden" id="annId">
-            <label for="annText">Announcement text *</label>
-            <textarea id="annText" rows="3" required placeholder="e.g. Christmas Eve volunteers should arrive 30 minutes before Mass."></textarea>
-            <label for="annDate">Date posted *</label>
+            <label for="annText">Nội dung thông báo *</label>
+            <textarea id="annText" rows="3" required placeholder="Ví dụ: Tình nguyện viên Lễ Vọng Giáng Sinh vui lòng đến trước Thánh Lễ 30 phút."></textarea>
+            <label for="annDate">Ngày đăng *</label>
             <input type="date" id="annDate" required>
             <div style="margin-top:14px;">
-                <button type="submit" class="btn" id="annSubmit">Add announcement</button>
-                <button type="button" class="btn btn-outline" id="annCancel" style="display:none;">Cancel edit</button>
+                <button type="submit" class="btn" id="annSubmit">Thêm thông báo</button>
+                <button type="button" class="btn btn-outline" id="annCancel" style="display:none;">Hủy chỉnh sửa</button>
             </div>
         </form>
 
-        <h3>Existing announcements</h3>
-        <div id="annList"><p class="empty">Loading…</p></div>
+        <h3>Thông báo hiện có</h3>
+        <div id="annList"><p class="empty">Đang tải…</p></div>
     </section>
 
     <!-- Events -->
     <section class="card">
-        <h2>📅 Events</h2>
-        <p style="color:var(--muted);font-size:.9rem;">Events are shown through their event day and automatically disappear <strong>the day after</strong>.</p>
+        <h2>📅 Sự kiện</h2>
+        <p style="color:var(--muted);font-size:.9rem;">Sự kiện hiển thị đến hết ngày diễn ra và tự động biến mất <strong>vào ngày hôm sau</strong>.</p>
 
         <form id="eventForm">
             <input type="hidden" id="eventId">
-            <label for="eventTitle">Event title *</label>
-            <input type="text" id="eventTitle" required placeholder="e.g. Usher Training">
+            <label for="eventTitle">Tên sự kiện *</label>
+            <input type="text" id="eventTitle" required placeholder="Ví dụ: Tập huấn Ban Tiếp Tân">
             <div class="row">
                 <div>
-                    <label for="eventDate">Date *</label>
+                    <label for="eventDate">Ngày *</label>
                     <input type="date" id="eventDate" required>
                 </div>
                 <div>
-                    <label for="eventTime">Start time</label>
+                    <label for="eventTime">Giờ bắt đầu</label>
                     <input type="time" id="eventTime">
                 </div>
             </div>
-            <label for="eventLocation">Location</label>
-            <input type="text" id="eventLocation" placeholder="e.g. Parish Hall">
-            <label for="eventDesc">Description</label>
+            <label for="eventLocation">Địa điểm</label>
+            <input type="text" id="eventLocation" placeholder="Ví dụ: Hội trường giáo xứ">
+            <label for="eventDesc">Mô tả</label>
             <textarea id="eventDesc" rows="2"></textarea>
             <div style="margin-top:14px;">
-                <button type="submit" class="btn" id="eventSubmit">Add event</button>
-                <button type="button" class="btn btn-outline" id="eventCancel" style="display:none;">Cancel edit</button>
+                <button type="submit" class="btn" id="eventSubmit">Thêm sự kiện</button>
+                <button type="button" class="btn btn-outline" id="eventCancel" style="display:none;">Hủy chỉnh sửa</button>
             </div>
         </form>
 
-        <h3>Existing events</h3>
-        <div id="eventList"><p class="empty">Loading…</p></div>
+        <h3>Sự kiện hiện có</h3>
+        <div id="eventList"><p class="empty">Đang tải…</p></div>
     </section>
 
     <!-- Publish / tools -->
     <section class="card">
-        <h2>🚀 Save &amp; Publish</h2>
+        <h2>🚀 Lưu &amp; Xuất bản</h2>
 
         <p>
-            <strong>Normal way (1 click):</strong> make your edits above, then click below.
-            This page uploads <code>data.json</code> directly to GitHub — GitHub Pages then
-            refreshes the live site automatically (usually under a minute), and this page
-            checks every 10 seconds and tells you when the new content is actually live.
-            Already-open copies of the main page also re-check <code>data.json</code> every minute.
+            <strong>Cách thường dùng (1 lần bấm):</strong> chỉnh sửa ở trên, rồi bấm nút bên dưới.
+            Trang này tải <code>data.json</code> thẳng lên GitHub — GitHub Pages sau đó
+            tự động làm mới trang chính (thường dưới một phút), và trang này
+            kiểm tra mỗi 10 giây rồi báo cho bạn khi nội dung mới thực sự đã lên trang.
+            Các trang chính đang mở cũng tự kiểm tra lại <code>data.json</code> mỗi phút.
         </p>
         <p>
-            <button class="btn btn-gold" id="publishBtn" type="button">🚀 Save &amp; Publish to live site</button>
-            <a class="btn btn-outline" href="index.html" target="_blank" rel="noopener">🌐 View live site</a>
+            <button class="btn btn-gold" id="publishBtn" type="button">🚀 Lưu &amp; Xuất bản lên trang chính</button>
+            <a class="btn btn-outline" href="index.html" target="_blank" rel="noopener">🌐 Xem trang chính</a>
         </p>
-        <p id="publishStatus" class="publish-status" role="status" aria-live="polite">Not published yet. Make your edits, then click “Save &amp; Publish”.</p>
+        <p id="publishStatus" class="publish-status" role="status" aria-live="polite">Chưa xuất bản. Hãy chỉnh sửa, rồi bấm “Lưu &amp; Xuất bản”.</p>
 
-        <h3>One-time setup: let this page talk to GitHub (2 minutes, once)</h3>
+        <h3>Thiết lập một lần: cho phép trang này kết nối GitHub (2 phút, một lần)</h3>
         <p>
-            This site is hosted on GitHub Pages with no server, so this page needs a GitHub
-            token to commit for you. The token is stored <strong>only in this browser</strong> —
-            never in the repo files — and is scoped to this one repo with Contents write access,
-            so it can do nothing else. Only do this on your own device.
+            Trang này được lưu trên GitHub Pages không có máy chủ, nên trang cần một token GitHub
+            để đăng thay cho bạn. Token được lưu <strong>chỉ trong trình duyệt này</strong> —
+            không bao giờ nằm trong các tệp của kho — và chỉ phạm vi trong kho này với quyền ghi Contents,
+            nên không làm được việc gì khác. Chỉ thiết lập trên thiết bị của riêng bạn.
         </p>
         <ol>
-            <li>Open <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com/settings/personal-access-tokens</a> while logged in to GitHub as the repo owner (or a member who can edit the repo).</li>
-            <li>Click <strong>Generate new token</strong>, name it e.g. “Usher admin page”, and pick an expiration.</li>
-            <li>Under <strong>Repository access</strong>, choose <strong>Only select repositories</strong> → this repo (<code>lmtt-ccl-website</code>).</li>
-            <li>Under <strong>Permissions → Repository permissions</strong>, set <strong>Contents: Read and write</strong>. Leave everything else off.</li>
-            <li>Generate the token, copy it (it looks like <code>github_pat_…</code>), paste it below, click <strong>Save token</strong>, then <strong>Test connection</strong>.</li>
+            <li>Mở <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com/settings/personal-access-tokens</a> trong khi đã đăng nhập GitHub với tư cách chủ kho lưu trữ (hoặc thành viên có quyền chỉnh sửa kho).</li>
+            <li>Bấm <strong>Generate new token</strong>, đặt tên ví dụ “Trang quản trị Ban Tiếp Tân”, và chọn ngày hết hạn.</li>
+            <li>Tại <strong>Repository access</strong>, chọn <strong>Only select repositories</strong> → kho lưu trữ này (<code>lmtt-ccl-website</code>).</li>
+            <li>Tại <strong>Permissions → Repository permissions</strong>, đặt <strong>Contents: Read and write</strong>. Để tất cả các quyền khác ở mức tắt.</li>
+            <li>Tạo token, sao chép (có dạng <code>github_pat_…</code>), dán vào ô bên dưới, bấm <strong>Lưu token</strong>, rồi <strong>Kiểm tra kết nối</strong>.</li>
         </ol>
 
         <div class="row">
             <div>
-                <label for="ghOwnerInput">GitHub owner / org</label>
+                <label for="ghOwnerInput">Chủ tài khoản / tổ chức GitHub (owner)</label>
                 <input type="text" id="ghOwnerInput" autocomplete="off" spellcheck="false">
             </div>
             <div>
-                <label for="ghRepoInput">Repository</label>
+                <label for="ghRepoInput">Kho lưu trữ (repository)</label>
                 <input type="text" id="ghRepoInput" autocomplete="off" spellcheck="false">
             </div>
         </div>
-        <label for="ghBranchInput">Branch GitHub Pages deploys from</label>
+        <label for="ghBranchInput">Nhánh GitHub Pages triển khai từ (branch)</label>
         <input type="text" id="ghBranchInput" autocomplete="off" spellcheck="false">
-        <label for="githubToken">GitHub token (fine-grained, Contents read/write, this repo only)</label>
+        <label for="githubToken">Token GitHub (fine-grained, quyền Contents đọc/ghi, chỉ kho này)</label>
         <input type="password" id="githubToken" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
         <p>
             <label style="display:inline;font-weight:normal;">
-                <input type="checkbox" id="rememberToken" checked> Remember this token in this browser
-                (leave unchecked on a shared computer — it then lasts only for this tab session)
+                <input type="checkbox" id="rememberToken" checked> Nhớ token này trong trình duyệt này
+                (bỏ chọn nếu dùng máy chung — token khi đó chỉ còn hiệu lực trong phiên thẻ này)
             </label>
         </p>
         <p>
-            <button class="btn" id="saveTokenBtn" type="button">💾 Save token</button>
-            <button class="btn btn-outline" id="testTokenBtn" type="button">🔌 Test connection</button>
-            <button class="btn btn-outline btn-danger" id="clearTokenBtn" type="button" style="color:var(--danger);border-color:var(--danger);">🗑️ Forget token on this browser</button>
+            <button class="btn" id="saveTokenBtn" type="button">💾 Lưu token</button>
+            <button class="btn btn-outline" id="testTokenBtn" type="button">🔌 Kiểm tra kết nối</button>
+            <button class="btn btn-outline btn-danger" id="clearTokenBtn" type="button" style="color:var(--danger);border-color:var(--danger);">🗑️ Xóa token khỏi trình duyệt này</button>
         </p>
-        <p class="hint" id="tokenStatus">No token saved yet.</p>
+        <p class="hint" id="tokenStatus">Chưa lưu token nào.</p>
         <p class="hint">
-            🔒 Security: anyone who can use this browser while a remembered token is saved could
-            publish edits to this repo — that’s all the token can do. If you think it leaked,
-            revoke it at the link above and generate a new one.
+            🔒 Bảo mật: bất kỳ ai dùng được trình duyệt này trong lúc token đã lưu có thể
+            xuất bản chỉnh sửa lên kho này — token chỉ làm được từng đó. Nếu nghi token bị lộ,
+            hãy thu hồi tại liên kết ở trên và tạo token mới.
         </p>
 
-        <h3>Backup / manual tools</h3>
+        <h3>Công cụ sao lưu / thủ công</h3>
         <p>
-            <button class="btn btn-outline" id="downloadBtn" type="button">⬇️ Download data.json</button>
-            <a class="btn btn-outline" href="index.html?preview=draft" target="_blank" rel="noopener">👀 Preview draft on main page</a>
+            <button class="btn btn-outline" id="downloadBtn" type="button">⬇️ Tải xuống data.json</button>
+            <a class="btn btn-outline" href="index.html?preview=draft" target="_blank" rel="noopener">👀 Xem trước bản nháp trên trang chính</a>
         </p>
         <p>
-            <button class="btn btn-outline" id="pruneBtn" type="button">🧹 Remove expired items</button>
-            <button class="btn btn-outline" id="resetBtn" type="button">↺ Reset draft to published data</button>
+            <button class="btn btn-outline" id="pruneBtn" type="button">🧹 Xóa các mục đã hết hạn</button>
+            <button class="btn btn-outline" id="resetBtn" type="button">↺ Đặt lại bản nháp theo dữ liệu đã xuất bản</button>
         </p>
         <p>
-            <label for="importFile" style="display:inline;">Import a data.json file:</label>
+            <label for="importFile" style="display:inline;">Nhập tệp data.json:</label>
             <input type="file" id="importFile" accept=".json,application/json" style="width:auto;">
         </p>
         <p class="hint">
-            No token? The manual fallback still works: click <strong>Download data.json</strong>,
-            upload it to the repo on github.com (pencil ✏️ on <code>data.json</code>, or
-            <strong>Add file → Upload files</strong>), commit, and wait ~1 minute for Pages.
-            You can also edit <code>data.json</code> directly on GitHub without this page.
-            Expired items hide themselves on the main page automatically; “Remove expired items”
-            just tidies the file so it does not grow forever. After a manual publish, click
-            <strong>Reset draft to published data</strong> here so this browser syncs with the live file.
+            Chưa có token? Cách thủ công vẫn dùng được: bấm <strong>Tải xuống data.json</strong>,
+            tải tệp lên kho trên github.com (bút chì ✏️ ở <code>data.json</code>, hoặc
+            <strong>Add file → Upload files</strong>), commit, rồi chờ ~1 phút cho Pages.
+            Bạn cũng có thể sửa trực tiếp <code>data.json</code> trên GitHub mà không cần trang này.
+            Các mục hết hạn tự ẩn trên trang chính; “Xóa các mục đã hết hạn”
+            chỉ giúp dọn tệp khỏi phình to mãi. Sau khi xuất bản thủ công, bấm
+            <strong>Đặt lại bản nháp theo dữ liệu đã xuất bản</strong> tại đây để trình duyệt này đồng bộ với tệp trên trang chính.
         </p>
     </section>
 
@@ -252,14 +252,14 @@ var PUBLISH_TIMEOUT_MS = 180000;                 // wait up to 3 min for GitHub 
 var PUBLISH_POLL_MS = 10000;                     // check the live site every 10s while waiting
 
 var SEED_DATA = {
-    admin: { name: 'Admin Name', phone: '(555) 555-5555' },
+    admin: { name: 'Tên quản trị viên', phone: '(555) 555-5555' },
     announcements: [
-        { id: 'ann-1', text: 'Christmas Eve volunteers should arrive 30 minutes before Mass.', date: '2026-12-12' },
-        { id: 'ann-2', text: 'New ushers are welcome. Training sessions are held throughout the year.', date: '2026-12-12' },
-        { id: 'ann-3', text: 'Please check the ministry schedule regularly for updates.', date: '2026-12-12' }
+        { id: 'ann-1', text: 'Tình nguyện viên Lễ Vọng Giáng Sinh vui lòng đến trước Thánh Lễ 30 phút.', date: '2026-12-12' },
+        { id: 'ann-2', text: 'Ban Tiếp Tân chào đón thành viên mới. Các buổi tập huấn được tổ chức quanh năm.', date: '2026-12-12' },
+        { id: 'ann-3', text: 'Vui lòng thường xuyên kiểm tra lịch phục vụ để cập nhật thông tin.', date: '2026-12-12' }
     ],
     events: [
-        { id: 'evt-1', title: 'Usher Training', date: '2026-12-20', time: '19:00', location: 'Parish Hall', description: '' }
+        { id: 'evt-1', title: 'Tập huấn Ban Tiếp Tân', date: '2026-12-20', time: '19:00', location: 'Hội trường giáo xứ', description: '' }
     ]
 };
 
@@ -294,13 +294,13 @@ function isEventCurrent(e) {
     return !!d && daysBetween(todayMidnight(), d) >= 0;
 }
 function formatDate(d) {
-    return d ? d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : '(no date)';
+    return d ? d.toLocaleDateString('vi-VN', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : '(không có ngày)';
 }
 function formatTime(t) {
     if (!t) return '';
     var p = String(t).split(':').map(Number);
     if (p.length < 2 || p.some(isNaN)) return String(t);
-    return new Date(2000, 0, 1, p[0], p[1]).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    return new Date(2000, 0, 1, p[0], p[1]).toLocaleTimeString('vi-VN', { hour: 'numeric', minute: '2-digit' });
 }
 function escapeHtml(s) {
     return String(s == null ? '' : s)
@@ -336,15 +336,15 @@ function updatePublishButton() {
     if (!btn) return;
     btn.disabled = publishing || !isDirty();
     btn.textContent = publishing
-        ? '⏳ Publishing…'
-        : (isDirty() ? '🚀 Save & Publish to live site' : '✓ Already published — no changes');
+        ? '⏳ Đang xuất bản…'
+        : (isDirty() ? '🚀 Lưu & Xuất bản lên trang chính' : '✓ Đã xuất bản — không có thay đổi');
 }
 
 function saveDraft() {
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) {}
-    var now = new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' });
-    setStatus('Source: ' + source + ' · Draft saved in this browser at ' + now +
-        (isDirty() ? ' — not published yet.' : ' — matches the live site.'));
+    var now = new Date().toLocaleTimeString('vi-VN', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    setStatus('Nguồn: ' + source + ' · Bản nháp đã lưu trong trình duyệt lúc ' + now +
+        (isDirty() ? ' — chưa xuất bản.' : ' — khớp với trang chính.'));
     updatePublishButton();
 }
 
@@ -363,14 +363,14 @@ async function loadData() {
         var published = normalize(await res.json());
         publishedSnapshot = stableStringify(published);
         if (draft && stableStringify(draft) !== publishedSnapshot) {
-            source = 'local draft (this browser) — unpublished changes';
+            source = 'bản nháp cục bộ (trình duyệt này) — thay đổi chưa xuất bản';
             return draft;
         }
-        source = 'published data.json';
+        source = 'data.json đã xuất bản';
         return published;
     } catch (e) {
-        if (draft) { source = 'local draft (this browser)'; return draft; }
-        source = 'built-in starter data (data.json not reachable — are you opening via file://?)';
+        if (draft) { source = 'bản nháp cục bộ (trình duyệt này)'; return draft; }
+        source = 'dữ liệu khởi tạo sẵn (không tải được data.json — bạn đang mở bằng file://?)';
         return normalize(JSON.parse(JSON.stringify(SEED_DATA)));
     }
 }
@@ -388,20 +388,20 @@ function renderAnnouncements() {
     var items = data.announcements.slice().sort(function (a, b) {
         return (parseDate(b.date) || 0) - (parseDate(a.date) || 0);
     });
-    if (!items.length) { el.innerHTML = '<p class="empty">No announcements yet. Add one above.</p>'; return; }
+    if (!items.length) { el.innerHTML = '<p class="empty">Chưa có thông báo nào. Hãy thêm ở mục trên.</p>'; return; }
     el.innerHTML = items.map(function (a) {
         var current = isAnnouncementCurrent(a);
         var d = parseDate(a.date);
         var age = d ? daysBetween(d, todayMidnight()) : null;
         var pill = current
-            ? '<span class="pill pill-ok">shown · ' + (ANNOUNCEMENT_TTL_DAYS - age) + ' day(s) left</span>'
-            : '<span class="pill pill-expired">expired · hidden from site</span>';
+            ? '<span class="pill pill-ok">đang hiển thị · còn ' + (ANNOUNCEMENT_TTL_DAYS - age) + ' ngày</span>'
+            : '<span class="pill pill-expired">đã hết hạn · bị ẩn khỏi trang</span>';
         return '<div class="item' + (current ? '' : ' expired') + '">' +
             '<div>' + escapeHtml(a.text) + pill + '</div>' +
-            '<div class="meta">Posted ' + escapeHtml(formatDate(d)) + '</div>' +
+            '<div class="meta">Đăng ngày ' + escapeHtml(formatDate(d)) + '</div>' +
             '<div class="actions">' +
-            '<button type="button" class="btn btn-outline btn-sm" data-edit-ann="' + escapeHtml(a.id) + '">Edit</button> ' +
-            '<button type="button" class="btn btn-danger btn-sm" data-del-ann="' + escapeHtml(a.id) + '">Delete</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-edit-ann="' + escapeHtml(a.id) + '">Sửa</button> ' +
+            '<button type="button" class="btn btn-danger btn-sm" data-del-ann="' + escapeHtml(a.id) + '">Xóa</button>' +
             '</div></div>';
     }).join('');
 }
@@ -411,22 +411,22 @@ function renderEvents() {
     var items = data.events.slice().sort(function (a, b) {
         return (parseDate(a.date) || 0) - (parseDate(b.date) || 0);
     });
-    if (!items.length) { el.innerHTML = '<p class="empty">No events yet. Add one above.</p>'; return; }
+    if (!items.length) { el.innerHTML = '<p class="empty">Chưa có sự kiện nào. Hãy thêm ở mục trên.</p>'; return; }
     el.innerHTML = items.map(function (e) {
         var current = isEventCurrent(e);
         var d = parseDate(e.date);
         var inDays = d ? daysBetween(todayMidnight(), d) : null;
         var pill = current
-            ? '<span class="pill pill-ok">' + (inDays === 0 ? 'today' : 'in ' + inDays + ' day(s)') + '</span>'
-            : '<span class="pill pill-expired">past · hidden from site</span>';
+            ? '<span class="pill pill-ok">' + (inDays === 0 ? 'hôm nay' : 'còn ' + inDays + ' ngày') + '</span>'
+            : '<span class="pill pill-expired">đã qua · bị ẩn khỏi trang</span>';
         var when = [formatDate(d), formatTime(e.time)].filter(Boolean).join(' · ');
         return '<div class="item' + (current ? '' : ' expired') + '">' +
             '<div><strong>' + escapeHtml(e.title) + '</strong>' + pill + '</div>' +
             '<div class="meta">' + escapeHtml(when) + (e.location ? ' — ' + escapeHtml(e.location) : '') +
             (e.description ? '<br>' + escapeHtml(e.description) : '') + '</div>' +
             '<div class="actions">' +
-            '<button type="button" class="btn btn-outline btn-sm" data-edit-evt="' + escapeHtml(e.id) + '">Edit</button> ' +
-            '<button type="button" class="btn btn-danger btn-sm" data-del-evt="' + escapeHtml(e.id) + '">Delete</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-edit-evt="' + escapeHtml(e.id) + '">Sửa</button> ' +
+            '<button type="button" class="btn btn-danger btn-sm" data-del-evt="' + escapeHtml(e.id) + '">Xóa</button>' +
             '</div></div>';
     }).join('');
 }
@@ -436,7 +436,7 @@ function resetAnnForm() {
     document.getElementById('annId').value = '';
     document.getElementById('annText').value = '';
     document.getElementById('annDate').value = toISODate(new Date());
-    document.getElementById('annSubmit').textContent = 'Add announcement';
+    document.getElementById('annSubmit').textContent = 'Thêm thông báo';
     document.getElementById('annCancel').style.display = 'none';
 }
 document.getElementById('annForm').addEventListener('submit', function (ev) {
@@ -468,7 +468,7 @@ function resetEventForm() {
     document.getElementById('eventTime').value = '';
     document.getElementById('eventLocation').value = '';
     document.getElementById('eventDesc').value = '';
-    document.getElementById('eventSubmit').textContent = 'Add event';
+    document.getElementById('eventSubmit').textContent = 'Thêm sự kiện';
     document.getElementById('eventCancel').style.display = 'none';
 }
 document.getElementById('eventForm').addEventListener('submit', function (ev) {
@@ -508,11 +508,11 @@ document.addEventListener('click', function (ev) {
         document.getElementById('annId').value = a.id;
         document.getElementById('annText').value = a.text || '';
         document.getElementById('annDate').value = a.date || '';
-        document.getElementById('annSubmit').textContent = 'Save announcement';
+        document.getElementById('annSubmit').textContent = 'Lưu thông báo';
         document.getElementById('annCancel').style.display = '';
         document.getElementById('annText').focus();
     } else if (delAnn) {
-        if (confirm('Delete this announcement?')) {
+        if (confirm('Xóa thông báo này?')) {
             data.announcements = data.announcements.filter(function (x) { return x.id !== delAnn; });
             saveDraft(); renderAnnouncements();
         }
@@ -525,11 +525,11 @@ document.addEventListener('click', function (ev) {
         document.getElementById('eventTime').value = e.time || '';
         document.getElementById('eventLocation').value = e.location || '';
         document.getElementById('eventDesc').value = e.description || '';
-        document.getElementById('eventSubmit').textContent = 'Save event';
+        document.getElementById('eventSubmit').textContent = 'Lưu sự kiện';
         document.getElementById('eventCancel').style.display = '';
         document.getElementById('eventTitle').focus();
     } else if (delEvt) {
-        if (confirm('Delete this event?')) {
+        if (confirm('Xóa sự kiện này?')) {
             data.events = data.events.filter(function (x) { return x.id !== delEvt; });
             saveDraft(); renderEvents();
         }
@@ -591,8 +591,8 @@ function effectiveToken() {
 function refreshTokenStatus() {
     var el = document.getElementById('tokenStatus');
     el.textContent = getSavedToken()
-        ? '✓ A token is saved in this browser (hidden here). Paste a new one above and click “Save token” to replace it, or “Forget token” to remove it.'
-        : 'No token saved yet — publishing will ask for one until you save it here (one-time setup above).';
+        ? '✓ Đã lưu một token trong trình duyệt này (được ẩn tại đây). Dán token mới ở trên và bấm “Lưu token” để thay thế, hoặc “Xóa token” để xóa.'
+        : 'Chưa lưu token nào — khi xuất bản sẽ yêu cầu token cho đến khi bạn lưu tại đây (thiết lập một lần ở trên).';
 }
 function encodeBase64(str) { // UTF-8-safe, so e.g. Vietnamese text survives the upload
     var bytes = new TextEncoder().encode(str);
@@ -641,11 +641,11 @@ async function ghRequest(method, body) {
 }
 function friendlyGhError(e) {
     if (e && e.message === 'NO_TOKEN') {
-        return 'No GitHub token yet. Do the one-time setup above (steps 1–5): create a fine-grained token with Contents “Read and write” for this repo only, paste it, click “Save token”, then click “Save & Publish” again.';
+        return 'Chưa có token GitHub. Hãy làm thiết lập một lần ở trên (bước 1–5): tạo token fine-grained với quyền Contents “Read and write” chỉ cho kho này, dán vào, bấm “Lưu token”, rồi bấm “Lưu & Xuất bản” lại.';
     }
-    if (e && e.status === 401) return 'GitHub rejected the token (401) — it may have expired or been copied incompletely. Generate a new token (link above), paste the whole thing, and save it.';
-    if (e && e.status === 403) return 'GitHub refused (403) — this token probably lacks Contents “Read and write” permission for this repo, or the GitHub account cannot edit this repo. Recreate the fine-grained token with Contents: Read and write on this repo only.';
-    if (e && e.status === 404) return 'Not found (404) — check the owner, repository, and branch fields above match this repo (your GitHub account must also be able to see the repo).';
+    if (e && e.status === 401) return 'GitHub từ chối token (401) — token có thể đã hết hạn hoặc bị sao chép thiếu. Hãy tạo token mới (liên kết ở trên), dán toàn bộ, rồi lưu lại.';
+    if (e && e.status === 403) return 'GitHub từ chối (403) — token này có lẽ thiếu quyền Contents “Read and write” cho kho này, hoặc tài khoản GitHub không sửa được kho này. Hãy tạo lại token fine-grained với quyền Contents: Read and write chỉ cho kho này.';
+    if (e && e.status === 404) return 'Không tìm thấy (404) — hãy kiểm tra các trường chủ sở hữu, kho lưu trữ và nhánh ở trên có khớp với kho này không (tài khoản GitHub của bạn cũng phải thấy được kho).';
     return (e && e.message) || String(e);
 }
 async function waitForLive(expectedSnapshot, commitShort) {
@@ -659,8 +659,8 @@ async function waitForLive(expectedSnapshot, commitShort) {
             }
         } catch (e) { /* keep waiting */ }
         var elapsed = Math.round((Date.now() - start) / 1000);
-        setPublishStatus('✓ Uploaded to GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
-            '.\nWaiting for GitHub Pages to refresh… ' + elapsed + 's elapsed (usually under 60s). Checking every 10 seconds — please keep this tab open.',
+        setPublishStatus('✓ Đã tải lên GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
+            '.\nĐang chờ GitHub Pages làm mới… ' + elapsed + ' giây đã trôi qua (thường dưới 60 giây). Kiểm tra mỗi 10 giây — vui lòng giữ nguyên thẻ này.',
             'info');
         await new Promise(function (r) { setTimeout(r, PUBLISH_POLL_MS); });
     }
@@ -670,7 +670,7 @@ async function publishData() {
     if (publishing) return;
     saveGhSettingsFromInputs();
     if (!ghSettings.owner || !ghSettings.repo || !ghSettings.branch) {
-        setPublishStatus('Please fill in the GitHub owner, repository, and branch above first.', 'error');
+        setPublishStatus('Vui lòng điền tài khoản GitHub, kho lưu trữ và nhánh ở trên trước.', 'error');
         return;
     }
     if (!effectiveToken()) {
@@ -684,7 +684,7 @@ async function publishData() {
     var expectedSnapshot = stableStringify(expected);
     var content = JSON.stringify(expected, null, 2) + '\n';
     try {
-        setPublishStatus('1/3 Checking the live data.json on GitHub…', 'info');
+        setPublishStatus('1/3 Đang kiểm tra data.json trên GitHub…', 'info');
         var sha = null;
         var alreadyThere = false;
         try {
@@ -700,14 +700,14 @@ async function publishData() {
         }
         if (alreadyThere) {
             publishedSnapshot = expectedSnapshot;
-            source = 'published data.json';
-            setPublishStatus('✓ No changes to publish — GitHub already has exactly this data.json, so the live site is already up to date.', 'ok');
+            source = 'data.json đã xuất bản';
+            setPublishStatus('✓ Không có thay đổi nào để xuất bản — GitHub đã có đúng data.json này, trang chính đã cập nhật.', 'ok');
             return;
         }
-        setPublishStatus('2/3 Uploading data.json to GitHub (' + ghSettings.owner + '/' + ghSettings.repo +
-            ', branch ' + ghSettings.branch + ')…', 'info');
+        setPublishStatus('2/3 Đang tải data.json lên GitHub (' + ghSettings.owner + '/' + ghSettings.repo +
+            ', nhánh ' + ghSettings.branch + ')…', 'info');
         var body = {
-            message: 'Update announcements/events via Admin (' + new Date().toLocaleString() + ')',
+            message: 'Cập nhật thông báo/sự kiện qua trang Quản trị (' + new Date().toLocaleString() + ')',
             content: encodeBase64(content),
             branch: ghSettings.branch
         };
@@ -717,7 +717,7 @@ async function publishData() {
             result = await ghRequest('PUT', body);
         } catch (e) {
             if (e && (e.status === 409 || e.status === 422)) { // file moved since we checked: refresh SHA, retry once
-                setPublishStatus('The file changed on GitHub since we checked — retrying once with the fresh version…', 'warn');
+                setPublishStatus('Tệp trên GitHub đã thay đổi kể từ lúc kiểm tra — thử lại một lần với phiên bản mới nhất…', 'warn');
                 var fresh = await ghRequest('GET');
                 body.sha = fresh.sha;
                 result = await ghRequest('PUT', body);
@@ -725,25 +725,25 @@ async function publishData() {
         }
         var commitShort = (result && result.commit && result.commit.sha) ? result.commit.sha.slice(0, 7) : '';
         publishedSnapshot = expectedSnapshot;
-        source = 'published data.json';
+        source = 'data.json đã xuất bản';
         if (location.protocol === 'http:' || location.protocol === 'https:') {
-            setPublishStatus('✓ Uploaded to GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
-                '.\n3/3 Waiting for GitHub Pages to refresh (usually under a minute)…', 'info');
+            setPublishStatus('✓ Đã tải lên GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
+                '.\n3/3 Đang chờ GitHub Pages làm mới (thường dưới một phút)…', 'info');
             var live = await waitForLive(expectedSnapshot, commitShort);
             if (live) {
-                setPublishStatus('✓ Live now! GitHub Pages has refreshed — visitors (and already-open pages, within a minute) now see the new announcements/events. Click “View live site” to confirm.', 'ok');
+                setPublishStatus('✓ Đã lên trang chính! GitHub Pages đã làm mới — khách truy cập (và các trang đang mở, trong vòng một phút) giờ thấy thông báo/sự kiện mới. Bấm “Xem trang chính” để kiểm tra.', 'ok');
             } else {
-                setPublishStatus('✓ Uploaded to GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
-                    ', but the live site has not picked it up within 3 minutes yet. GitHub Pages occasionally takes a little longer — check again shortly with a hard refresh (Ctrl/Cmd+Shift+R). Your commit is safe on GitHub either way; nothing more to do here.',
+                setPublishStatus('✓ Đã tải lên GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
+                    ', nhưng trang chính chưa cập nhật trong 3 phút. GitHub Pages đôi khi chậm hơn một chút — hãy kiểm tra lại sau ít phút bằng tải lại mạnh (Ctrl/Cmd+Shift+R). Commit của bạn đã an toàn trên GitHub; không cần làm gì thêm.',
                     'warn');
             }
         } else {
-            setPublishStatus('✓ Uploaded to GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
-                '. GitHub Pages usually refreshes the live site in ~1 minute. (Live checking is skipped when this page is opened via file://.)', 'ok');
+            setPublishStatus('✓ Đã tải lên GitHub' + (commitShort ? ' (commit ' + commitShort + ')' : '') +
+                '. GitHub Pages thường làm mới trang chính trong ~1 phút. (Không kiểm tra trực tiếp được khi mở trang qua file://.)', 'ok');
         }
     } catch (e) {
-        setPublishStatus('Publishing failed: ' + friendlyGhError(e) +
-            '\nYour draft is still saved in this browser. Fix the issue above and try again, or use “Download data.json” below as a manual fallback.', 'error');
+        setPublishStatus('Xuất bản thất bại: ' + friendlyGhError(e) +
+            '\nBản nháp vẫn được lưu trong trình duyệt này. Hãy xử lý vấn đề ở trên và thử lại, hoặc dùng “Tải xuống data.json” bên dưới làm cách thủ công.', 'error');
     } finally {
         publishing = false;
         saveDraft(); // refreshes the draft status line + Publish button state
@@ -752,37 +752,37 @@ async function publishData() {
 document.getElementById('publishBtn').addEventListener('click', publishData);
 document.getElementById('saveTokenBtn').addEventListener('click', function () {
     var t = document.getElementById('githubToken').value.trim();
-    if (!t) { setPublishStatus('Paste your GitHub token into the token box first, then click “Save token”.', 'error'); return; }
+    if (!t) { setPublishStatus('Hãy dán token GitHub vào ô token trước, rồi bấm “Lưu token”.', 'error'); return; }
     var remember = document.getElementById('rememberToken').checked;
     try {
         localStorage.removeItem(TOKEN_KEY);
         sessionStorage.removeItem(TOKEN_KEY);
         if (remember) localStorage.setItem(TOKEN_KEY, t); else sessionStorage.setItem(TOKEN_KEY, t);
     } catch (e) {
-        setPublishStatus('This browser refused to store the token (storage may be blocked). Try allowing site storage, or use the manual Download fallback.', 'error');
+        setPublishStatus('Trình duyệt này từ chối lưu token (lưu trữ có thể bị chặn). Hãy thử cho phép lưu trữ của trang, hoặc dùng cách tải xuống thủ công.', 'error');
         return;
     }
     document.getElementById('githubToken').value = '';
     refreshTokenStatus();
-    setPublishStatus('✓ Token saved ' + (remember ? 'in this browser' : 'for this tab session only') +
-        '. Now click “Test connection”, then “Save & Publish”.', 'ok');
+    setPublishStatus('✓ Đã lưu token ' + (remember ? 'trong trình duyệt này' : 'chỉ trong phiên thẻ này') +
+        '. Giờ hãy bấm “Kiểm tra kết nối”, rồi “Lưu & Xuất bản”.', 'ok');
 });
 document.getElementById('clearTokenBtn').addEventListener('click', function () {
     try { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
     document.getElementById('githubToken').value = '';
     refreshTokenStatus();
-    setPublishStatus('Token forgotten on this browser. Publishing will ask for one again.', 'warn');
+    setPublishStatus('Đã xóa token khỏi trình duyệt này. Khi xuất bản sẽ yêu cầu token lại.', 'warn');
 });
 document.getElementById('testTokenBtn').addEventListener('click', async function () {
     saveGhSettingsFromInputs();
-    if (!effectiveToken()) { setPublishStatus('Paste (and ideally save) a GitHub token first — see the one-time setup above.', 'error'); return; }
-    setPublishStatus('Testing connection to GitHub (' + ghSettings.owner + '/' + ghSettings.repo + ', branch ' + ghSettings.branch + ')…', 'info');
+    if (!effectiveToken()) { setPublishStatus('Hãy dán (và tốt nhất là lưu) token GitHub trước — xem thiết lập một lần ở trên.', 'error'); return; }
+    setPublishStatus('Đang kiểm tra kết nối tới GitHub (' + ghSettings.owner + '/' + ghSettings.repo + ', nhánh ' + ghSettings.branch + ')…', 'info');
     try {
         await ghRequest('GET');
-        setPublishStatus('✓ Connected — the token can read data.json in ' + ghSettings.owner + '/' + ghSettings.repo +
-            '. If it also has Contents permission set to “Read and write”, “Save & Publish” will work.', 'ok');
+        setPublishStatus('✓ Đã kết nối — token có thể đọc data.json trong ' + ghSettings.owner + '/' + ghSettings.repo +
+            '. Nếu token cũng có quyền Contents “Read and write”, “Lưu & Xuất bản” sẽ hoạt động.', 'ok');
     } catch (e) {
-        setPublishStatus('Test failed: ' + friendlyGhError(e), 'error');
+        setPublishStatus('Kiểm tra thất bại: ' + friendlyGhError(e), 'error');
     }
 });
 ['ghOwnerInput', 'ghRepoInput', 'ghBranchInput'].forEach(function (id) {
@@ -807,11 +807,11 @@ document.getElementById('pruneBtn').addEventListener('click', function () {
     data.events = data.events.filter(isEventCurrent);
     var removed = before - data.announcements.length - data.events.length;
     saveDraft(); renderAnnouncements(); renderEvents();
-    alert(removed ? 'Removed ' + removed + ' expired item(s) from the draft.' : 'No expired items to remove.');
+    alert(removed ? 'Đã xóa ' + removed + ' mục hết hạn khỏi bản nháp.' : 'Không có mục hết hạn nào để xóa.');
 });
 
 document.getElementById('resetBtn').addEventListener('click', function () {
-    if (!confirm('Discard the local draft in this browser and reload the published data.json?')) return;
+    if (!confirm('Hủy bản nháp cục bộ trong trình duyệt này và tải lại data.json đã xuất bản?')) return;
     try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
     location.reload();
 });
@@ -823,12 +823,12 @@ document.getElementById('importFile').addEventListener('change', function (ev) {
     reader.onload = function () {
         try {
             data = normalize(JSON.parse(String(reader.result)));
-            source = 'imported file';
+            source = 'tệp đã nhập';
             publishedSnapshot = null; // unknown vs. live until the next publish check
             saveDraft(); renderAll(); resetAnnForm(); resetEventForm();
-            alert('Imported successfully. Review, then click Save & Publish (or Download data.json as a manual fallback).');
+            alert('Nhập tệp thành công. Hãy xem lại rồi bấm Lưu & Xuất bản (hoặc Tải xuống data.json để đăng thủ công).');
         } catch (e) {
-            alert('Could not import that file — please choose a valid data.json.');
+            alert('Không nhập được tệp đó — vui lòng chọn một tệp data.json hợp lệ.');
         }
     };
     reader.readAsText(file);
@@ -847,7 +847,7 @@ loadData().then(function (loaded) {
     saveDraft();
 }).catch(function () {
     data = normalize(JSON.parse(JSON.stringify(SEED_DATA)));
-    source = 'built-in starter data';
+    source = 'dữ liệu khởi tạo sẵn';
     resetAnnForm(); resetEventForm(); renderAll(); saveDraft();
 });
 </script>

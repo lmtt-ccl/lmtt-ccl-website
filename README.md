@@ -10,7 +10,6 @@ the main page fetches `data.json` on the fly.
 | `index.html` | The public main page. Fetches `data.json` and shows current announcements/events plus the administrator contact. |
 | `data.json` | The published content: administrator name/phone, announcements, events. This is the only file you need to change to update the site. |
 | `admin.html` | Admin page to add/edit/delete announcements and events (see below). |
-| `old_index.hmlt` | The previous (Vietnamese LMTT) page, kept for reference only — not used by the site. |
 
 ## How aging works (automatic, on the main page)
 
