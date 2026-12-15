@@ -11,6 +11,7 @@ the main page fetches `data.json` on the fly.
 | `data.json` | The published content: administrator name/phone, announcements, events. This is the only file you need to change to update the site. |
 | `admin.html` | Admin page to add/edit/delete announcements and events (see below). |
 | `functions/_middleware.js` | Cloudflare Pages Function: requires HTTP Basic Auth before serving `admin.html`. Inert on GitHub Pages. |
+| `worker.js` + `wrangler.toml` | Workers equivalent of the above for deploys via Workers Builds (“From Git repository”): serves the static site and requires the same Basic Auth for `admin.html`. |
 
 ## How aging works (automatic, on the main page)
 
@@ -23,8 +24,8 @@ the main page fetches `data.json` on the fly.
 ## Admin page (`admin.html`)
 
 Open `admin.html` (linked as “Quản trị” in the footer of the main page).
-`admin.html` is protected by HTTP Basic Auth in `functions/_middleware.js`
-(a Cloudflare Pages Function): the browser prompts for the admin
+`admin.html` is protected by HTTP Basic Auth (`functions/_middleware.js` on
+Cloudflare Pages, or `worker.js` under Workers Builds): the browser prompts for the admin
 username/passcode and the function only serves the admin page on a match
 (HTTP 401 otherwise). Credentials default to the shared admin login and can
 be overridden with the `ADMIN_USER` / `ADMIN_PASS` environment variables in
@@ -97,14 +98,17 @@ locally with a tiny web server instead, e.g. `python3 -m http.server`.
    after ~1 minute. Every later push to `main` redeploys automatically.
 
 > ⚠️ GitHub Pages cannot run the Basic Auth function. To enable the admin
-> login protection, also deploy this repo on **Cloudflare Pages**:
-> dashboard → Workers & Pages → Create → Pages → Connect to Git → select
-> this repo → framework preset “None”, no build command, output directory
-> `/`. Cloudflare auto-detects `functions/` and redeploys on every push to
-> `main`. Optionally set `ADMIN_USER` / `ADMIN_PASS` under the project's
-> Environment variables to override the default credentials. Verify with
-> `curl -i https://<your-pages-domain>/admin.html` (expect `401`) and
-> `curl -i -u ttml:377537 https://<your-pages-domain>/admin.html`
+> login protection, also deploy this repo on Cloudflare, either as a
+> **Pages** project (dashboard → Workers & Pages → Create → Pages → Connect
+> to Git → select this repo → no build command, output directory `/`; the
+> `functions/_middleware.js` is auto-detected) or via **Workers Builds**
+> (Create → “From Git repository” → select this repo → production branch
+> `main`, build command blank, deploy command `npx wrangler deploy` — this
+> uses `wrangler.toml`/`worker.js` in this repo). Either way it redeploys on
+> every push to `main`. Optionally set `ADMIN_USER` / `ADMIN_PASS` under the
+> project's variables/secrets to override the default credentials. Verify
+> with `curl -i https://<your-cloudflare-domain>/admin.html` (expect `401`)
+> and `curl -i -u ttml:377537 https://<your-cloudflare-domain>/admin.html`
 > (expect `200`).
 
 ## `data.json` format
