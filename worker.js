@@ -29,6 +29,14 @@ export default {
                     headers: { 'WWW-Authenticate': 'Basic realm="LMTT Admin", charset="UTF-8"' }
                 });
             }
+            if (url.pathname === '/admin.html') {
+                // Assets would 307-redirect /admin.html -> /admin, and browsers
+                // don't reliably resend Basic credentials across that redirect
+                // (prompt loop). Serve the /admin asset directly instead.
+                var assetUrl = new URL(request.url);
+                assetUrl.pathname = '/admin';
+                return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+            }
         }
         return env.ASSETS.fetch(request);
     }

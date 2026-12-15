@@ -22,7 +22,16 @@ export async function onRequest(context) {
             }
         } catch (e) { ok = false; }
     }
-    if (ok) return context.next();
+    if (ok) {
+        if (url.pathname === '/admin.html') {
+            // Avoid the assets 307 /admin.html -> /admin redirect (browsers may
+            // not resend Basic credentials across it): fetch /admin directly.
+            var assetUrl = new URL(context.request.url);
+            assetUrl.pathname = '/admin';
+            return context.next(new Request(assetUrl.toString(), context.request));
+        }
+        return context.next();
+    }
     return new Response('401 Unauthorized — admin login required.', {
         status: 401,
         headers: { 'WWW-Authenticate': 'Basic realm="LMTT Admin", charset="UTF-8"' }
