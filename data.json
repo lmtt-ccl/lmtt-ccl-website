@@ -5,29 +5,10 @@
   },
   "announcements": [
     {
-      "id": "ann-1",
-      "text": "Tình nguyện viên Lễ Vọng Giáng Sinh vui lòng đến trước Thánh Lễ 30 phút.",
-      "date": "2026-12-12"
-    },
-    {
-      "id": "ann-2",
-      "text": "Ban Liên Minh Thánh Tâm chào đón thành viên mới. Các buổi tập huấn được tổ chức quanh năm.",
-      "date": "2026-12-12"
-    },
-    {
       "id": "ann-3",
       "text": "Vui lòng thường xuyên kiểm tra lịch phục vụ để cập nhật thông tin.",
       "date": "2026-12-12"
     }
   ],
-  "events": [
-    {
-      "id": "evt-1",
-      "title": "Tập huấn Ban Liên Minh Thánh Tâm",
-      "date": "2026-12-20",
-      "time": "19:00",
-      "location": "Hội trường giáo xứ",
-      "description": ""
-    }
-  ]
+  "events": []
 }
